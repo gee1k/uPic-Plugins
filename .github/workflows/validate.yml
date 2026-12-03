@@ -1,0 +1,93 @@
+name: Validate Registry & Plugins
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Pure-Node Registry & Plugin Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate schema, registry.json, template/, and plugin metadata
+        run: node scripts/validate-registry.mjs
+
+      - name: Discover community plugin directories
+        id: discover
+        shell: bash
+        run: |
+          shopt -s nullglob
+          dirs=()
+          for manifest in plugins/*/manifest.json; do
+            dirs+=("$(dirname "$manifest")")
+          done
+          if [ "${#dirs[@]}" -gt 0 ]; then
+            echo "has_plugins=true" >> "$GITHUB_OUTPUT"
+            printf 'plugins=%s\n' "${dirs[*]}" >> "$GITHUB_OUTPUT"
+            echo "Found ${#dirs[@]} community plugin(s): ${dirs[*]}"
+          else
+            echo "has_plugins=false" >> "$GITHUB_OUTPUT"
+            echo "No community plugin directories under plugins/* yet; skipping SDK build step."
+          fi
+
+      - name: Build, check, package, and verify SHA-256 for community plugins
+        if: steps.discover.outputs.has_plugins == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in ${{ steps.discover.outputs.plugins }}; do
+            slug="$(basename "$dir")"
+            out_dir="$RUNNER_TEMP/upic-packages/$slug"
+            echo "::group::Validate community plugin $dir"
+            pushd "$dir" >/dev/null
+            if [ -f package-lock.json ]; then
+              npm ci --no-audit --no-fund
+            else
+              npm install --no-audit --no-fund
+            fi
+            npx --no-install upic-plugin-build --plugin . --check
+            npx --no-install upic-plugin-package --plugin . --out "$out_dir"
+            popd >/dev/null
+
+            node - "$dir" "$out_dir" <<'EOF'
+          import { createHash } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const [pluginDir, outDir] = process.argv.slice(2);
+          const manifest = JSON.parse(readFileSync(join(pluginDir, 'manifest.json'), 'utf8'));
+          const registry = JSON.parse(readFileSync('registry.json', 'utf8'));
+          const archivePath = join(outDir, `${manifest.id}-${manifest.version}.upicplugin`);
+          const actualSha = createHash('sha256').update(readFileSync(archivePath)).digest('hex');
+          const entry = registry.plugins.find(p => p.id === manifest.id);
+          if (!entry) {
+            throw new Error(`Missing registry.json entry for ${manifest.id}`);
+          }
+          if (entry.sha256 !== actualSha) {
+            throw new Error(
+              `SHA-256 mismatch for ${manifest.id}@${manifest.version}: registry.json has ${entry.sha256}, packaged archive has ${actualSha}`,
+            );
+          }
+          console.log(`Verified ${manifest.id}@${manifest.version} SHA-256: ${actualSha}`);
+          EOF
+            echo "::endgroup::"
+          done

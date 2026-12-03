@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.tmp/
+.DS_Store
+*.upicplugin
+*.tgz
+*.pem
+*.key
+.env
+.env.*
+template/plugin.js

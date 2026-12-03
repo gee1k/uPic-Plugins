@@ -1,0 +1,20 @@
+{
+  "name": "upic-plugins-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Official plugin registry and community plugins for uPic",
+  "homepage": "https://upic.svend.cc/plugins/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gee1k/uPic-Plugins.git"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-registry.mjs",
+    "sync:official": "node scripts/sync-official.mjs"
+  }
+}

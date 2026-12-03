@@ -1,0 +1,35 @@
+{
+  "id": "example.custom-upload",
+  "name": "Example Upload Service",
+  "version": "0.1.0",
+  "sdkVersion": 2,
+  "publisher": "Your Name",
+  "description": "Starter template for a community uPic plugin. Replace the request, authentication, and response handling with your provider's API.",
+  "entry": "plugin.js",
+  "allowedHosts": [],
+  "endpointFields": ["endpoint"],
+  "requiredCapabilities": ["metadata.localization"],
+  "defaultLocale": "en",
+  "localizations": {
+    "en": "locales/en.json",
+    "zh-Hans": "locales/zh-Hans.json"
+  },
+  "fields": [
+    {
+      "id": "endpoint",
+      "label": "Upload Endpoint",
+      "type": "text",
+      "required": true,
+      "placeholder": "https://upload.example.invalid/upload",
+      "help": "Full HTTPS URL of your upload API endpoint."
+    },
+    {
+      "id": "token",
+      "label": "Access Token",
+      "type": "secret",
+      "required": true,
+      "credentialRole": "secret",
+      "help": "Bearer token sent in the Authorization header."
+    }
+  ]
+}
