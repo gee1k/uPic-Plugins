@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T11:32:49.225Z",
+  "generatedAt": "2026-12-03T13:52:22.887Z",
   "updateBaseURL": "https://plugins.upic.svend.cc/updates",
   "plugins": [
     {
@@ -10,10 +10,10 @@
         "en": "S3-Compatible Storage",
         "zh-Hans": "S3 兼容存储"
       },
-      "description": "Connect Cloudflare R2, Amazon S3, MinIO, and other S3-compatible services.",
+      "description": "Upload to Cloudflare R2, Amazon S3, MinIO, and other S3-compatible services.",
       "localizedDescriptions": {
-        "en": "Connect Cloudflare R2, Amazon S3, MinIO, and other S3-compatible services.",
-        "zh-Hans": "支持 Cloudflare R2、Amazon S3、MinIO 与其他 S3 兼容服务。"
+        "en": "Upload to Cloudflare R2, Amazon S3, MinIO, and other S3-compatible services.",
+        "zh-Hans": "上传到 Cloudflare R2、Amazon S3、MinIO 等 S3 兼容存储。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -30,7 +30,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.s3-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.s3.json",
-      "sha256": "294f9fbb9101248e365c44d7723cbab6aa5ade55f710258da499ee5d2edb8ab8",
+      "sha256": "20d2c33e8d6178edec036d1928953b19ae9a130336fa9c72efb06d83cdf35b4d",
       "minSDKVersion": 2
     },
     {
@@ -40,10 +40,10 @@
         "en": "Alibaba Cloud OSS",
         "zh-Hans": "阿里云 OSS"
       },
-      "description": "Upload to Alibaba Cloud OSS and share using your own domain.",
+      "description": "Upload to Alibaba Cloud OSS using your own domain.",
       "localizedDescriptions": {
-        "en": "Upload to Alibaba Cloud OSS and share using your own domain.",
-        "zh-Hans": "上传到阿里云 OSS 存储桶，使用自己的域名分享。"
+        "en": "Upload to Alibaba Cloud OSS using your own domain.",
+        "zh-Hans": "上传到阿里云 OSS 存储桶，使用自定义域名分享。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -60,7 +60,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.oss-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.oss.json",
-      "sha256": "727c25446c2821eba9ded3dee765d171f6f297567c91d5b5f7ae89195fabce92",
+      "sha256": "1499d95b598c8ca5a40401b2b9fe71b8297a601ea5a27a2423cb37be9acf0721",
       "minSDKVersion": 2
     },
     {
@@ -70,10 +70,10 @@
         "en": "Tencent Cloud COS",
         "zh-Hans": "腾讯云 COS"
       },
-      "description": "Upload to Tencent Cloud COS and share using your own domain.",
+      "description": "Upload to Tencent Cloud COS using your own domain.",
       "localizedDescriptions": {
-        "en": "Upload to Tencent Cloud COS and share using your own domain.",
-        "zh-Hans": "上传到腾讯云 COS 存储桶，使用自己的域名分享。"
+        "en": "Upload to Tencent Cloud COS using your own domain.",
+        "zh-Hans": "上传到腾讯云 COS 存储桶，使用自定义域名分享。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -90,7 +90,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.cos-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.cos.json",
-      "sha256": "792421232061a35f638b6e1328bc9d774d709e7d90ab06a6a5efc6d555546b13",
+      "sha256": "fbbcac9b45e7405aa044a6e3bf85a49c47cdaa657bb232a85ca0046bc0f699ab",
       "minSDKVersion": 2
     },
     {
@@ -100,10 +100,10 @@
         "en": "Qiniu Kodo",
         "zh-Hans": "七牛云 Kodo"
       },
-      "description": "Connect Qiniu storage and create direct links to your files.",
+      "description": "Upload to Qiniu Kodo and share direct file links.",
       "localizedDescriptions": {
-        "en": "Connect Qiniu storage and create direct links to your files.",
-        "zh-Hans": "连接七牛云存储空间，生成可直接访问的分享链接。"
+        "en": "Upload to Qiniu Kodo and share direct file links.",
+        "zh-Hans": "上传到七牛云存储空间，生成直接访问链接。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -122,7 +122,7 @@
       ],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.qiniu-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.qiniu.json",
-      "sha256": "a00cd24b72fc5319aa862e78e39befb054ebec4dd53188d5d30d4c3be4836f25",
+      "sha256": "22b1ad9e9ce5ed238b365481785b99cd53103fee1004fb3eedcc0148c3356100",
       "minSDKVersion": 2
     },
     {
@@ -132,10 +132,10 @@
         "en": "GitHub",
         "zh-Hans": "GitHub"
       },
-      "description": "Upload files to a GitHub repository via the Contents API with remote deletion and optional jsDelivr or custom CDN domain.",
+      "description": "Upload to a GitHub repository via the Contents API with optional jsDelivr or custom CDN.",
       "localizedDescriptions": {
-        "en": "Upload files to a GitHub repository via the Contents API with remote deletion and optional jsDelivr or custom CDN domain.",
-        "zh-Hans": "通过 GitHub Contents API 上传到仓库并支持远端删除，可搭配 jsDelivr 或自定义 CDN 域名访问。"
+        "en": "Upload to a GitHub repository via the Contents API with optional jsDelivr or custom CDN.",
+        "zh-Hans": "通过 GitHub Contents API 上传到仓库，支持 jsDelivr 或自定义 CDN 域名。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -154,7 +154,7 @@
       ],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.github-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.github.json",
-      "sha256": "7fc5ae1291d46259c0a70d97cf5f1621a2ffc2c0f3038c0545f4c7061a4637d5",
+      "sha256": "52b8d08fa419d1c6cdef17b6c3483d094c6e8fd9c111ebf62376c7eba836852c",
       "minSDKVersion": 2
     },
     {
@@ -164,10 +164,10 @@
         "en": "Imgur",
         "zh-Hans": "Imgur"
       },
-      "description": "Upload anonymously or use an access token to upload to your Imgur account.",
+      "description": "Upload images anonymously or to your Imgur account.",
       "localizedDescriptions": {
-        "en": "Upload anonymously or use an access token to upload to your Imgur account.",
-        "zh-Hans": "匿名上传，或使用已有访问令牌上传到你的 Imgur 账户。"
+        "en": "Upload images anonymously or to your Imgur account.",
+        "zh-Hans": "匿名上传图片，或使用访问令牌上传到 Imgur 账号。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -184,7 +184,7 @@
       ],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.imgur-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.imgur.json",
-      "sha256": "cedd033cf4b9f8f3daab103e32a852e2cbfe6d3626d49d88a1a3907cbc262daf",
+      "sha256": "3c90bc5cbdd2a9b5fcc48c455265923e16537b7df3bb3f32f8916f910871199e",
       "minSDKVersion": 2
     },
     {
@@ -194,17 +194,17 @@
         "en": "Lsky Pro",
         "zh-Hans": "兰空图床 (Lsky Pro)"
       },
-      "description": "Upload to a self-hosted Lsky Pro v2 image host with optional storage strategy and remote deletion.",
+      "description": "Upload to a self-hosted Lsky Pro v2 server.",
       "localizedDescriptions": {
-        "en": "Upload to a self-hosted Lsky Pro v2 image host with optional storage strategy and remote deletion.",
-        "zh-Hans": "连接自建兰空图床 (Lsky Pro v2)，支持存储策略选择与远端删除。"
+        "en": "Upload to a self-hosted Lsky Pro v2 server.",
+        "zh-Hans": "连接自建兰空图床（Lsky Pro v2）。"
       },
       "version": "1.0.0",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
       "license": "Apache-2.0",
-      "homepage": "https://docs.lsky.pro/",
+      "homepage": "https://lsky.pro/docs/",
       "repository": "https://github.com/gee1k/uPic/tree/main/OfficialPlugins/lsky",
       "capabilities": [
         "metadata.localization",
@@ -213,7 +213,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.lsky-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.lsky.json",
-      "sha256": "cc8487f9fbadf06906124f99c65fe3fb65f4f901116dd3ba3dfa25ae0a94bdc5",
+      "sha256": "d9895e7f68dd4f8b865cdfce795d2b93c345d8e7fa2f995247b6f916a9f21ae2",
       "minSDKVersion": 2
     },
     {
@@ -223,10 +223,10 @@
         "en": "S.EE",
         "zh-Hans": "S.EE"
       },
-      "description": "Upload to S.EE and get links to your images and files.",
+      "description": "Upload images and files to S.EE.",
       "localizedDescriptions": {
-        "en": "Upload to S.EE and get links to your images and files.",
-        "zh-Hans": "上传到 S.EE，获取图片与文件的分享链接。"
+        "en": "Upload images and files to S.EE.",
+        "zh-Hans": "上传图片与文件到 S.EE。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -243,7 +243,7 @@
       ],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.see-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.see.json",
-      "sha256": "3502555d1cdeaae447b39b2c5bc45c26bd29127b43ee2ae6763ca36e362918e4",
+      "sha256": "9f82b5bd67c7fd19aa99357a1458bcd51cb22f7031642a00408d1a9385b18ade",
       "minSDKVersion": 2
     },
     {
@@ -253,10 +253,10 @@
         "en": "WebDAV",
         "zh-Hans": "WebDAV"
       },
-      "description": "Upload to any WebDAV server (Nextcloud, AList, Synology, etc.) with MKCOL directory creation and remote deletion.",
+      "description": "Upload to any WebDAV server (Nextcloud, AList, Synology, etc.).",
       "localizedDescriptions": {
-        "en": "Upload to any WebDAV server (Nextcloud, AList, Synology, etc.) with MKCOL directory creation and remote deletion.",
-        "zh-Hans": "上传到支持 WebDAV 协议的服务器或网盘（如 Nextcloud、AList、群晖等），支持 MKCOL 自动建目录与远端删除。"
+        "en": "Upload to any WebDAV server (Nextcloud, AList, Synology, etc.).",
+        "zh-Hans": "上传到 WebDAV 服务器（Nextcloud、AList、群晖等）。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -273,7 +273,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.webdav-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.webdav.json",
-      "sha256": "94ba0bb37c818110eefba819b1d106e5b84d358199f9d67e18c93c7da098851b",
+      "sha256": "92fb4c26bd67fbca4194ac345c8e0fca925f3f44a84385b05d2330375de53a78",
       "minSDKVersion": 2
     },
     {
@@ -283,10 +283,10 @@
         "en": "Custom HTTP API",
         "zh-Hans": "自定义 HTTP 接口"
       },
-      "description": "Connect any custom HTTP upload API with POST/PUT, custom JSON headers, multipart/binary/JSON-Base64 body modes, and JSON path URL extraction.",
+      "description": "Upload to any custom HTTPS API with POST/PUT, custom headers, and JSON URL extraction.",
       "localizedDescriptions": {
-        "en": "Connect any custom HTTP upload API with POST/PUT, custom JSON headers, multipart/binary/JSON-Base64 body modes, and JSON path URL extraction.",
-        "zh-Hans": "连接任意自定义 HTTP 上传接口，支持 POST/PUT、自定义请求头、Multipart/二进制/JSON Base64 请求体及 JSON 路径结果提取。"
+        "en": "Upload to any custom HTTPS API with POST/PUT, custom headers, and JSON URL extraction.",
+        "zh-Hans": "连接任意自定义 HTTPS 上传接口，支持自定义请求头与 JSON 结果提取。"
       },
       "version": "1.0.0",
       "tier": "official",
@@ -302,7 +302,7 @@
       "allowedHosts": [],
       "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.custom-http-1.0.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.custom-http.json",
-      "sha256": "7a527353b683d214bb50a7491a8f901789e1f04e86d828b7f3ade1123376dff1",
+      "sha256": "e797aef757d879bfe51851de4c9c09002c0be9913f6569dd50016dd5cac0ced3",
       "minSDKVersion": 2
     }
   ]
