@@ -16,7 +16,7 @@ import { validateAll, validateEd25519PublicKey, validateHTTPSURL } from './valid
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = resolve(scriptDir, '..');
 
-const DEFAULT_UPDATE_BASE_URL = 'https://upic.svend.cc/plugins/updates';
+const DEFAULT_UPDATE_BASE_URL = 'https://plugins.upic.svend.cc/updates';
 const DEFAULT_OFFICIAL_PUBLIC_KEY = 'l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=';
 
 const CANONICAL_OFFICIAL_ORDER = [
@@ -24,10 +24,10 @@ const CANONICAL_OFFICIAL_ORDER = [
   'app.upic.oss',
   'app.upic.cos',
   'app.upic.qiniu',
-  'app.upic.see',
-  'app.upic.imgur',
   'app.upic.github',
+  'app.upic.imgur',
   'app.upic.lsky',
+  'app.upic.see',
   'app.upic.webdav',
   'app.upic.custom-http',
 ];

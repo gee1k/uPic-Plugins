@@ -20,20 +20,20 @@
 
 ## 官方内置插件
 
-10 个官方核心插件源码维护于 [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins)，随 macOS / iOS 客户端内置分发，同时在 `https://upic.svend.cc/plugins/updates/` 提供 Ed25519 签名的独立热更新。
+10 个官方核心插件源码维护于 [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins)，随 macOS / iOS 客户端内置分发，同时托管在 Cloudflare R2（`https://plugins.upic.svend.cc/updates/`）提供 Ed25519 签名的独立热更新（机器可读注册表索引：`https://plugins.upic.svend.cc/registry.json`）。
 
 | 插件 | ID | 版本 | 运行时能力 | 远端删除 | 更新元数据 |
 | --- | --- | --- | --- | --- | --- |
-| **S3 兼容存储** | `app.upic.s3` | `0.1.10` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.s3.json`](https://upic.svend.cc/plugins/updates/app.upic.s3.json) |
-| **阿里云 OSS** | `app.upic.oss` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.oss.json`](https://upic.svend.cc/plugins/updates/app.upic.oss.json) |
-| **腾讯云 COS** | `app.upic.cos` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.cos.json`](https://upic.svend.cc/plugins/updates/app.upic.cos.json) |
-| **七牛云 Kodo** | `app.upic.qiniu` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.qiniu.json`](https://upic.svend.cc/plugins/updates/app.upic.qiniu.json) |
-| **S.EE** | `app.upic.see` | `0.1.7` | `metadata.localization` | 不支持 | [`app.upic.see.json`](https://upic.svend.cc/plugins/updates/app.upic.see.json) |
-| **Imgur** | `app.upic.imgur` | `0.1.7` | `metadata.localization` | 不支持 | [`app.upic.imgur.json`](https://upic.svend.cc/plugins/updates/app.upic.imgur.json) |
-| **GitHub** | `app.upic.github` | `0.1.1` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.github.json`](https://upic.svend.cc/plugins/updates/app.upic.github.json) |
-| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | `0.1.1` | `metadata.localization`, `object.delete` | 支持 | [`app.upic.lsky.json`](https://upic.svend.cc/plugins/updates/app.upic.lsky.json) |
-| **WebDAV** | `app.upic.webdav` | `0.1.1` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.webdav.json`](https://upic.svend.cc/plugins/updates/app.upic.webdav.json) |
-| **自定义 HTTP 接口** | `app.upic.custom-http` | `0.1.1` | `config.multiline`, `metadata.localization` | 不支持 | [`app.upic.custom-http.json`](https://upic.svend.cc/plugins/updates/app.upic.custom-http.json) |
+| **S3 兼容存储** | `app.upic.s3` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **阿里云 OSS** | `app.upic.oss` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **腾讯云 COS** | `app.upic.cos` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **七牛云 Kodo** | `app.upic.qiniu` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **Imgur** | `app.upic.imgur` | `1.0.0` | `metadata.localization` | 不支持 | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
+| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | `1.0.0` | `metadata.localization`, `object.delete` | 支持 | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **S.EE** | `app.upic.see` | `1.0.0` | `metadata.localization` | 不支持 | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
+| **WebDAV** | `app.upic.webdav` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | 支持 | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **自定义 HTTP 接口** | `app.upic.custom-http` | `1.0.0` | `config.multiline`, `metadata.localization` | 不支持 | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 **官方 Ed25519 公钥**（原始 32 字节标准 Base64）：
 

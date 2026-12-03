@@ -20,20 +20,20 @@ This repository is pure Node.js (zero Swift/Xcode dependencies):
 
 ## Official Built-in Plugins
 
-The 10 official core plugins are maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins), bundled inside the uPic macOS and iOS apps, and also publish Ed25519-signed independent updates at `https://upic.svend.cc/plugins/updates/`.
+The 10 official core plugins are maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins), bundled inside the uPic macOS and iOS apps, and also publish Ed25519-signed independent updates on Cloudflare R2 at `https://plugins.upic.svend.cc/updates/` (machine-readable index: `https://plugins.upic.svend.cc/registry.json`).
 
 | Plugin | ID | Version | Capabilities | Remote Delete | Update Metadata |
 | --- | --- | --- | --- | --- | --- |
-| **S3-Compatible Storage** | `app.upic.s3` | `0.1.10` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.s3.json`](https://upic.svend.cc/plugins/updates/app.upic.s3.json) |
-| **Alibaba Cloud OSS** | `app.upic.oss` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.oss.json`](https://upic.svend.cc/plugins/updates/app.upic.oss.json) |
-| **Tencent Cloud COS** | `app.upic.cos` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.cos.json`](https://upic.svend.cc/plugins/updates/app.upic.cos.json) |
-| **Qiniu Kodo** | `app.upic.qiniu` | `0.1.9` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.qiniu.json`](https://upic.svend.cc/plugins/updates/app.upic.qiniu.json) |
-| **S.EE** | `app.upic.see` | `0.1.7` | `metadata.localization` | No | [`app.upic.see.json`](https://upic.svend.cc/plugins/updates/app.upic.see.json) |
-| **Imgur** | `app.upic.imgur` | `0.1.7` | `metadata.localization` | No | [`app.upic.imgur.json`](https://upic.svend.cc/plugins/updates/app.upic.imgur.json) |
-| **GitHub** | `app.upic.github` | `0.1.1` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.github.json`](https://upic.svend.cc/plugins/updates/app.upic.github.json) |
-| **Lsky Pro** | `app.upic.lsky` | `0.1.1` | `metadata.localization`, `object.delete` | Yes | [`app.upic.lsky.json`](https://upic.svend.cc/plugins/updates/app.upic.lsky.json) |
-| **WebDAV** | `app.upic.webdav` | `0.1.1` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.webdav.json`](https://upic.svend.cc/plugins/updates/app.upic.webdav.json) |
-| **Custom HTTP API** | `app.upic.custom-http` | `0.1.1` | `config.multiline`, `metadata.localization` | No | [`app.upic.custom-http.json`](https://upic.svend.cc/plugins/updates/app.upic.custom-http.json) |
+| **S3-Compatible Storage** | `app.upic.s3` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **Alibaba Cloud OSS** | `app.upic.oss` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **Tencent Cloud COS** | `app.upic.cos` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **Qiniu Kodo** | `app.upic.qiniu` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **Imgur** | `app.upic.imgur` | `1.0.0` | `metadata.localization` | No | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
+| **Lsky Pro** | `app.upic.lsky` | `1.0.0` | `metadata.localization`, `object.delete` | Yes | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **S.EE** | `app.upic.see` | `1.0.0` | `metadata.localization` | No | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
+| **WebDAV** | `app.upic.webdav` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **Custom HTTP API** | `app.upic.custom-http` | `1.0.0` | `config.multiline`, `metadata.localization` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 **Official Ed25519 Public Key** (raw 32-byte canonical Base64):
 
