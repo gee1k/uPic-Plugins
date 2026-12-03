@@ -16,7 +16,7 @@ npx --no-install upic-plugin-build --plugin . --check
 npx --no-install upic-plugin-package --plugin . --out ./dist
 ```
 
-- `package.json` must set `"type": "module"` and depend on `@upic/plugin-sdk` via a published npm range (e.g. `"^0.15.2"` — no `file:` or local paths).
+- `package.json` must set `"type": "module"` and depend on `@upic/plugin-sdk` via a published npm range (e.g. `"^0.15.3"` — no `file:` or local paths).
 - Only static imports from `@upic/plugin-sdk` and local `.mjs` files inside the plugin directory are allowed.
 
 ## 2. Manifest & Localization
