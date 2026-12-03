@@ -69,7 +69,7 @@ node scripts/validate-registry.mjs
 ```sh
 node scripts/sync-official.mjs \
   --official-dir /path/to/uPic/OfficialPlugins \
-  --packages-dir /path/to/packaged-zips
+  --packages-dir /path/to/packages
 ```
 
 ## 贡献与许可

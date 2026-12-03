@@ -7,9 +7,9 @@ Starter template for building a community **uPic** upload plugin with `@upic/plu
 Requires **Node.js 22.13+ or 24+**.
 
 ```sh
-# 1. Copy the template and install dependencies
-cp -R template my-plugin
-cd my-plugin
+# 1. From the uPic-Plugins repository root, copy the template and install dependencies
+cp -R template plugins/my-plugin
+cd plugins/my-plugin
 npm install
 
 # 2. Edit manifest.json, locales/{en,zh-Hans}.json, and plugin.mjs
@@ -53,6 +53,6 @@ npx --no-install upic-plugin-update verify \
 - Replace `example.custom-upload` with your own reverse-DNS ID (not `app.upic.*`).
 - Restrict `allowedHosts` to exact HTTPS hostnames (or use `endpointFields` for user-configured endpoints).
 - Keep `locales/en.json` and `locales/zh-Hans.json` in sync with `manifest.json`.
-- Commit `plugin.js`, add your entry to `registry.json`, and run `node scripts/validate-registry.mjs`.
+- Commit `plugin.js`, add your entry to `registry.json`, and run `node scripts/validate-registry.mjs` from the repository root.
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full guide.

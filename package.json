@@ -5,7 +5,7 @@
   "type": "module",
   "license": "Apache-2.0",
   "description": "Official plugin registry and community plugins for uPic",
-  "homepage": "https://upic.svend.cc/plugins/",
+  "homepage": "https://upic.svend.cc/en/plugins/",
   "repository": {
     "type": "git",
     "url": "https://github.com/gee1k/uPic-Plugins.git"

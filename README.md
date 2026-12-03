@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://upic.svend.cc/plugins/">Plugin Directory</a> ·
+  <a href="https://upic.svend.cc/en/plugins/">Plugin Directory</a> ·
   <a href="https://github.com/gee1k/uPic">uPic</a> ·
   <a href="registry.json">Registry JSON</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
@@ -69,7 +69,7 @@ Sync official plugin metadata from `gee1k/uPic` (maintainers):
 ```sh
 node scripts/sync-official.mjs \
   --official-dir /path/to/uPic/OfficialPlugins \
-  --packages-dir /path/to/packaged-zips
+  --packages-dir /path/to/packages
 ```
 
 ## Contributing & License
