@@ -156,7 +156,7 @@
         "version": {
           "type": "string",
           "pattern": "^(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})$",
-          "description": "Strict major.minor.patch immutable plugin version (no leading zeros, prerelease, or build suffix)."
+          "description": "Plugin version in major.minor.patch format."
         },
         "tier": {
           "type": "string",
@@ -215,13 +215,13 @@
           "type": "string",
           "format": "uri",
           "pattern": "^https://[^\\s@#]+\\.upicplugin(?:\\?[^\\s#]+)?$",
-          "description": "HTTPS URL serving the immutable .upicplugin ZIP archive (GitHub Releases, Cloudflare R2, or any public HTTPS CDN)."
+          "description": "HTTPS URL to the .upicplugin archive (e.g., GitHub Releases or CDN)."
         },
         "updateURL": {
           "type": ["string", "null"],
           "format": "uri",
           "pattern": "^https://[^\\s@#]+$",
-          "description": "Optional HTTPS URL serving the plain { id, version, packageURL, sha256 } plugin update JSON (required for official plugins; optional or null for community plugins)."
+          "description": "Optional HTTPS URL to the { id, version, packageURL, sha256 } update JSON (required for official plugins)."
         },
         "sha256": {
           "type": "string",
@@ -231,7 +231,7 @@
         "minSDKVersion": {
           "type": "integer",
           "enum": [1, 2],
-          "description": "Minimum uPic host plugin protocol version (manifest.sdkVersion: 1 or 2)."
+          "description": "Minimum uPic plugin SDK version (manifest.sdkVersion)."
         }
       },
       "if": {

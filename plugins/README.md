@@ -1,13 +1,13 @@
 # Community Plugins
 
-Community-contributed uPic plugins hosted in this repository live in subdirectories under `plugins/<slug>/`:
+Community plugins hosted in this repository live under `plugins/<slug>/`:
 
 ```text
 plugins/
 └── <slug>/
     ├── README.md
-    ├── package.json         # depends on "@upic/plugin-sdk": "^0.15.0"
-    ├── manifest.json        # protocol v2 manifest (no app.upic.* IDs)
+    ├── package.json         # depends on "@upic/plugin-sdk": "^0.15.1"
+    ├── manifest.json        # plugin metadata, fields, and hosts (no app.upic.* IDs)
     ├── plugin.mjs           # ESM source (prepareUpload, finishUpload[, prepareDelete, finishDelete])
     ├── plugin.js            # built via `npx --no-install upic-plugin-build --plugin .`
     └── locales/
@@ -15,6 +15,6 @@ plugins/
         └── zh-Hans.json
 ```
 
-Start from [`../template/`](../template/) and read [`../CONTRIBUTING.md`](../CONTRIBUTING.md) before opening a pull request.
+Start from [`../template/`](../template/) and see [`../CONTRIBUTING.md`](../CONTRIBUTING.md) for submission rules.
 
-Every directory under `plugins/*` is automatically validated in GitHub Actions with `node scripts/validate-registry.mjs`, `upic-plugin-build --check`, `upic-plugin-package`, and SHA-256 verification against the root [`registry.json`](../registry.json).
+Every directory under `plugins/*` is validated in CI with `node scripts/validate-registry.mjs`, `upic-plugin-build --check`, `upic-plugin-package`, and SHA-256 verification against [`registry.json`](../registry.json).

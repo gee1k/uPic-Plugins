@@ -1,12 +1,12 @@
 /**
- * Example community uploader plugin for uPic.
- * Replace the request plan and response parser with your storage provider's API contract.
+ * Example uPic uploader plugin.
+ * Replace the request and response handling with your storage provider's API.
  */
 import { field, jsonResponse, resultURL, secret, validateFile } from '@upic/plugin-sdk';
 
 /**
- * Prepare a multipart upload request. The native uPic host executes the HTTP transfer.
- * @param {import('@upic/plugin-sdk').UPicContext} ctx Immutable upload task metadata and user configuration.
+ * Build the multipart upload request executed by uPic.
+ * @param {import('@upic/plugin-sdk').UPicContext} ctx Upload metadata and user configuration.
  * @returns {import('@upic/plugin-sdk').UPicPreparedUpload} Request plan (may contain secrets; do not log).
  */
 export function prepareUpload(ctx) {

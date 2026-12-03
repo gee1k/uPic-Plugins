@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "sdkVersion": 2,
   "publisher": "Your Name",
-  "description": "Starter template for a community uPic plugin. Replace the request, authentication, and response handling with your provider's API.",
+  "description": "Starter template for a uPic plugin. Replace the request, auth, and response parsing with your provider's API.",
   "entry": "plugin.js",
   "allowedHosts": [],
   "endpointFields": ["endpoint"],
@@ -21,7 +21,7 @@
       "type": "text",
       "required": true,
       "placeholder": "https://upload.example.invalid/upload",
-      "help": "Full HTTPS URL of your upload API endpoint."
+      "help": "Full HTTPS URL of the upload endpoint."
     },
     {
       "id": "token",
