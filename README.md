@@ -14,13 +14,13 @@
 Official plugin registry, developer starter template, and community extensions repository for **uPic** (macOS, iOS, and iPadOS).
 
 This repository is pure Node.js (zero Swift/Xcode dependencies):
-- **[`registry.json`](registry.json)** ([JSON Schema](schema/registry.schema.json)): Machine-readable catalog indexing the 10 built-in official plugins and verified community extension plugins, complete with bilingual metadata, capabilities, SHA-256 checksums, and signed update endpoints.
+- **[`registry.json`](registry.json)** ([JSON Schema](schema/registry.schema.json)): Machine-readable catalog indexing the 10 built-in official plugins and verified community extension plugins, complete with bilingual metadata, capabilities, SHA-256 checksums, and HTTPS update endpoints.
 - **[`template/`](template/)**: Minimal starter template powered by [`@upic/plugin-sdk`](https://www.npmjs.com/package/@upic/plugin-sdk) for creating a new community uploader plugin in minutes.
 - **[`plugins/`](plugins/README.md)**: Home for community-contributed plugins hosted directly in this repository.
 
 ## Official Built-in Plugins
 
-The 10 official core plugins are maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins), bundled inside the uPic macOS and iOS apps, and also publish Ed25519-signed independent updates on Cloudflare R2 at `https://plugins.upic.svend.cc/updates/` (machine-readable index: `https://plugins.upic.svend.cc/registry.json`).
+The 10 official core plugins are maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins), bundled inside the uPic macOS and iOS apps, and publish independent HTTPS + SHA-256 updates on Cloudflare R2 at `https://plugins.upic.svend.cc/updates/` (machine-readable index: `https://plugins.upic.svend.cc/registry.json`).
 
 | Plugin | ID | Version | Capabilities | Remote Delete | Update Metadata |
 | --- | --- | --- | --- | --- | --- |
@@ -35,37 +35,29 @@ The 10 official core plugins are maintained in [`gee1k/uPic`](https://github.com
 | **WebDAV** | `app.upic.webdav` | `1.0.0` | `upload.naming`, `metadata.localization`, `object.delete` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
 | **Custom HTTP API** | `app.upic.custom-http` | `1.0.0` | `config.multiline`, `metadata.localization` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
-**Official Ed25519 Public Key** (raw 32-byte canonical Base64):
-
-```text
-l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=
-```
-
 ## Build a Community Plugin
 
-uPic plugins run inside a zero-dependency QuickJS sandbox on macOS, iOS, and iPadOS — end users never install Node.js or npm. Authoring and packaging require **Node.js 22.13+ or 24+**.
+uPic plugins run inside a zero-dependency QuickJS sandbox on macOS, iOS, and iPadOS — end users never install Node.js or npm. Authoring and packaging require **Node.js 22.13+ or 24+** and **zero signing keys**.
 
 ```sh
-# 1. Start from the template (or create a standalone plugin repo)
+# 1. Start from the template (or create a standalone plugin repo) and install the SDK
 cp -R template plugins/my-provider
 cd plugins/my-provider
-
-# 2. Install the official SDK
 npm i -D @upic/plugin-sdk
 
-# 3. Build plugin.js and package an immutable .upicplugin archive
+# 2. Build plugin.js and package a deterministic .upicplugin archive
 npx --no-install upic-plugin-build --plugin .
 npx --no-install upic-plugin-package --plugin . --out ./dist
 
-# 4. Sign update metadata with your Ed25519 private key (kept outside Git)
-npx --no-install upic-plugin-sign sign \
-  --private-key /path/to/ed25519-private.pem \
+# 3. Upload ./dist/<id>-<version>.upicplugin to GitHub Releases (or Cloudflare R2 / CDN)
+#    Optional: generate plain { id, version, packageURL, sha256 } update JSON for in-app updates
+npx --no-install upic-plugin-update generate \
   --package ./dist/<id>-<version>.upicplugin \
-  --package-url https://your-cdn.example/plugins/<id>-<version>.upicplugin \
+  --package-url https://github.com/<owner>/<repo>/releases/download/v<version>/<id>-<version>.upicplugin \
   --out ./dist/<id>.json
 ```
 
-> **Direct HTTPS Only (No Redirects)**: uPic's native update downloader strictly refuses HTTP redirects. Never use GitHub Releases download links (`https://github.com/.../releases/download/...`) for `updateURL` or `packageURL`. Host both files on a direct HTTPS host such as Cloudflare R2/Pages, GitHub Pages, `raw.githubusercontent.com`, or a custom CDN.
+> **Simple HTTPS + SHA-256 Distribution (GitHub Releases Ready)**: No signing keys to manage! Publish `.upicplugin` archives directly on **GitHub Releases** (`https://github.com/<owner>/<repo>/releases/download/...`), Cloudflare R2, or any public HTTPS CDN — with an optional plain `{ id, version, packageURL, sha256 }` update JSON (`raw.githubusercontent.com` or Releases). Users can double-click `.upicplugin` to install or paste the HTTPS `.upicplugin` URL directly in uPic.
 
 ## Validate Locally
 
@@ -84,6 +76,6 @@ node scripts/sync-official.mjs \
 
 ## Contributing & Security
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the complete pull request checklist (`manifest.json`, least-privilege `allowedHosts`, bilingual locales, Ed25519 signing, and `registry.json` submission).
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the complete pull request checklist (`manifest.json`, least-privilege `allowedHosts`, bilingual locales, GitHub Releases / HTTPS hosting, and `registry.json` submission).
 - Third-party plugins are untrusted by default until explicitly reviewed and authorized by the user inside uPic's Plugins view.
 - Licensed under the [Apache License 2.0](LICENSE).

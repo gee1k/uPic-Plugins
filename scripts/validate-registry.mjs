@@ -3,7 +3,6 @@
  * Zero-dependency validator for gee1k/uPic-Plugins.
  * Validates schema/registry.schema.json, registry.json, template/, and any community plugins under plugins/*.
  */
-import { createPublicKey } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -71,11 +70,10 @@ const TOP_LEVEL_KEYS = new Set([
   'schemaVersion',
   'generatedAt',
   'updateBaseURL',
-  'officialPublicKey',
   'plugins',
 ]);
 
-const PLUGIN_ENTRY_KEYS = new Set([
+const REQUIRED_PLUGIN_ENTRY_KEYS = new Set([
   'id',
   'name',
   'localizedNames',
@@ -91,10 +89,17 @@ const PLUGIN_ENTRY_KEYS = new Set([
   'capabilities',
   'allowedHosts',
   'packageURL',
-  'updateURL',
-  'updatePublicKey',
   'sha256',
   'minSDKVersion',
+]);
+
+const OPTIONAL_PLUGIN_ENTRY_KEYS = new Set([
+  'updateURL',
+]);
+
+const PLUGIN_ENTRY_KEYS = new Set([
+  ...REQUIRED_PLUGIN_ENTRY_KEYS,
+  ...OPTIONAL_PLUGIN_ENTRY_KEYS,
 ]);
 
 function isPlainObject(value) {
@@ -155,9 +160,42 @@ function stripJSComments(source) {
   return out;
 }
 
+function isPrivateOrReservedIP(hostname) {
+  const bare = hostname.startsWith('[') && hostname.endsWith(']')
+    ? hostname.slice(1, -1).toLowerCase()
+    : hostname.toLowerCase();
+
+  const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(bare);
+  if (ipv4Match) {
+    const octets = ipv4Match.slice(1).map(Number);
+    if (octets.some(n => n > 255)) return true;
+    const [a, b] = octets;
+    if (a === 0 || a === 10 || a === 127 || a >= 224) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
+  }
+
+  if (bare.includes(':')) {
+    if (
+      bare === '::' ||
+      bare === '::1' ||
+      bare.startsWith('::ffff:') ||
+      /^fe[89ab][0-9a-f]:/.test(bare) ||
+      /^f[cd][0-9a-f]{2}:/.test(bare)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function isDisallowedPublicHost(hostname) {
   const lower = hostname.toLowerCase();
   if (DISALLOWED_PUBLIC_HOSTS.has(lower)) return true;
+  if (isPrivateOrReservedIP(lower)) return true;
   if (
     lower.endsWith('.localhost') ||
     lower.endsWith('.local') ||
@@ -171,33 +209,10 @@ function isDisallowedPublicHost(hostname) {
 }
 
 /**
- * Validate a canonical Base64-encoded raw 32-byte Ed25519 public key.
- * @param {unknown} value
- * @returns {string | null} Error message, or null when valid.
- */
-export function validateEd25519PublicKey(value) {
-  if (typeof value !== 'string' || value.length === 0) {
-    return 'must be a non-empty canonical Base64 Ed25519 public key string';
-  }
-  const bytes = Buffer.from(value, 'base64');
-  if (bytes.length !== 32 || bytes.toString('base64') !== value) {
-    return 'must be canonical Base64 encoding of a raw 32-byte Ed25519 public key';
-  }
-  try {
-    createPublicKey({
-      key: { kty: 'OKP', crv: 'Ed25519', x: bytes.toString('base64url') },
-      format: 'jwk',
-    });
-  } catch {
-    return 'is not a valid Ed25519 public key';
-  }
-  return null;
-}
-
-/**
  * Validate a bounded HTTPS URL following uPic host & SDK update-format rules.
+ * GitHub Releases download URLs and raw.githubusercontent.com are explicitly permitted.
  * @param {unknown} value
- * @param {{ directNoRedirect?: boolean, requirePublicHost?: boolean, requirePackageSuffix?: boolean, disallowTrailingSlash?: boolean, disallowQuery?: boolean }} [opts]
+ * @param {{ requirePublicHost?: boolean, disallowShorteners?: boolean, requirePackageSuffix?: boolean, disallowTrailingSlash?: boolean, disallowQuery?: boolean }} [opts]
  * @returns {{ url?: URL, error?: string }}
  */
 export function validateHTTPSURL(value, opts = {}) {
@@ -237,19 +252,8 @@ export function validateHTTPSURL(value, opts = {}) {
     return { error: `host "${url.hostname}" is not a public routable hostname` };
   }
 
-  if (opts.directNoRedirect) {
-    if (
-      (host === 'github.com' || host === 'www.github.com') &&
-      /\/releases\/(?:download|latest)\//i.test(url.pathname)
-    ) {
-      return {
-        error:
-          'GitHub Releases download URLs issue HTTP 302 redirects and are rejected by uPic; host on a direct no-redirect HTTPS endpoint (e.g., Cloudflare R2/Pages, custom CDN, GitHub Pages, or raw.githubusercontent.com)',
-      };
-    }
-    if (URL_SHORTENERS.has(host)) {
-      return { error: `redirecting URL shortener "${url.hostname}" is not allowed` };
-    }
+  if (opts.disallowShorteners && URL_SHORTENERS.has(host)) {
+    return { error: `URL shortener "${url.hostname}" is not allowed` };
   }
 
   if (opts.requirePackageSuffix && !url.pathname.endsWith('.upicplugin')) {
@@ -574,20 +578,16 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
   // Validate allowedHosts (strict safety)
   validateAllowedHosts(manifest.allowedHosts, mCtx, errors, { requirePublicHost: !isTemplate });
 
-  // Validate optional updateURL / updatePublicKey in manifest
+  // Validate optional updateURL in manifest (reject removed legacy updatePublicKey)
   if (manifest.updateURL != null) {
     const res = validateHTTPSURL(manifest.updateURL, {
-      directNoRedirect: true,
       requirePublicHost: !isTemplate,
+      disallowShorteners: true,
     });
     if (res.error) errors.push(`${mCtx}.updateURL ${res.error}`);
   }
-  if (manifest.updatePublicKey != null) {
-    if (!manifest.updateURL) {
-      errors.push(`${mCtx}.updatePublicKey requires an HTTPS updateURL`);
-    }
-    const keyErr = validateEd25519PublicKey(manifest.updatePublicKey);
-    if (keyErr) errors.push(`${mCtx}.updatePublicKey ${keyErr}`);
+  if ('updatePublicKey' in manifest) {
+    errors.push(`${mCtx}.updatePublicKey is no longer supported (uPic verifies updates via HTTPS + SHA-256)`);
   }
 
   // Validate localization declarations and locale catalogs
@@ -784,17 +784,13 @@ export async function validateAll(options = {}) {
         errors.push('registry.json.generatedAt must be a valid UTC ISO-8601 timestamp');
       }
       const baseURLRes = validateHTTPSURL(registry.updateBaseURL, {
-        directNoRedirect: true,
         requirePublicHost: true,
+        disallowShorteners: true,
         disallowTrailingSlash: true,
         disallowQuery: true,
       });
       if (baseURLRes.error) {
         errors.push(`registry.json.updateBaseURL ${baseURLRes.error}`);
-      }
-      const officialKeyErr = validateEd25519PublicKey(registry.officialPublicKey);
-      if (officialKeyErr) {
-        errors.push(`registry.json.officialPublicKey ${officialKeyErr}`);
       }
 
       if (!Array.isArray(registry.plugins) || registry.plugins.length === 0) {
@@ -811,7 +807,7 @@ export async function validateAll(options = {}) {
               errors.push(`${ctx} has unexpected property "${key}"`);
             }
           }
-          for (const reqKey of PLUGIN_ENTRY_KEYS) {
+          for (const reqKey of REQUIRED_PLUGIN_ENTRY_KEYS) {
             if (!(reqKey in entry)) {
               errors.push(`${ctx} is missing required property "${reqKey}"`);
             }
@@ -872,33 +868,31 @@ export async function validateAll(options = {}) {
           validateCapabilities(entry.capabilities, entry.minSDKVersion, `${ctx}.capabilities`, errors);
           validateAllowedHosts(entry.allowedHosts, ctx, errors, { requirePublicHost: true });
 
-          const updateURLRes = validateHTTPSURL(entry.updateURL, {
-            directNoRedirect: true,
-            requirePublicHost: true,
-          });
-          if (updateURLRes.error) errors.push(`${ctx}.updateURL ${updateURLRes.error}`);
+          if (entry.updateURL !== undefined && entry.updateURL !== null) {
+            const updateURLRes = validateHTTPSURL(entry.updateURL, {
+              requirePublicHost: true,
+              disallowShorteners: true,
+            });
+            if (updateURLRes.error) errors.push(`${ctx}.updateURL ${updateURLRes.error}`);
+          } else if (entry.tier === 'official') {
+            errors.push(`${ctx}.updateURL is required for tier="official"`);
+          }
 
           const packageURLRes = validateHTTPSURL(entry.packageURL, {
-            directNoRedirect: true,
             requirePublicHost: true,
+            disallowShorteners: true,
             requirePackageSuffix: true,
           });
           if (packageURLRes.error) errors.push(`${ctx}.packageURL ${packageURLRes.error}`);
 
-          const keyErr = validateEd25519PublicKey(entry.updatePublicKey);
-          if (keyErr) errors.push(`${ctx}.updatePublicKey ${keyErr}`);
-
           if (entry.tier === 'official' && typeof registry.updateBaseURL === 'string') {
             const expectedUpdateURL = `${registry.updateBaseURL}/${entry.id}.json`;
             const expectedPackageURL = `${registry.updateBaseURL}/packages/${entry.id}-${entry.version}.upicplugin`;
-            if (entry.updateURL !== expectedUpdateURL) {
+            if (typeof entry.updateURL === 'string' && entry.updateURL !== expectedUpdateURL) {
               errors.push(`${ctx}.updateURL must be "${expectedUpdateURL}"`);
             }
             if (entry.packageURL !== expectedPackageURL) {
               errors.push(`${ctx}.packageURL must be "${expectedPackageURL}"`);
-            }
-            if (entry.updatePublicKey !== registry.officialPublicKey) {
-              errors.push(`${ctx}.updatePublicKey must match registry.officialPublicKey`);
             }
           }
 
@@ -964,11 +958,8 @@ export async function validateAll(options = {}) {
           if (mHosts !== rHosts) {
             errors.push(`plugins/${slug}: manifest.allowedHosts does not match registry.json allowedHosts`);
           }
-          if (manifest.updateURL && regEntry.updateURL !== manifest.updateURL) {
+          if (manifest.updateURL != null && regEntry.updateURL !== manifest.updateURL) {
             errors.push(`plugins/${slug}: manifest.updateURL does not match registry.json updateURL`);
-          }
-          if (manifest.updatePublicKey && regEntry.updatePublicKey !== manifest.updatePublicKey) {
-            errors.push(`plugins/${slug}: manifest.updatePublicKey does not match registry.json updatePublicKey`);
           }
         }
       }

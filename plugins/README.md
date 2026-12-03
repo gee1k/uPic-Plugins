@@ -6,7 +6,7 @@ Community-contributed uPic plugins hosted in this repository live in subdirector
 plugins/
 └── <slug>/
     ├── README.md
-    ├── package.json         # depends on "@upic/plugin-sdk": "^0.14.0"
+    ├── package.json         # depends on "@upic/plugin-sdk": "^0.15.0"
     ├── manifest.json        # protocol v2 manifest (no app.upic.* IDs)
     ├── plugin.mjs           # ESM source (prepareUpload, finishUpload[, prepareDelete, finishDelete])
     ├── plugin.js            # built via `npx --no-install upic-plugin-build --plugin .`

@@ -9,7 +9,6 @@
     "schemaVersion",
     "generatedAt",
     "updateBaseURL",
-    "officialPublicKey",
     "plugins"
   ],
   "properties": {
@@ -27,12 +26,7 @@
       "type": "string",
       "format": "uri",
       "pattern": "^https://[^\\s@#?]+[^/]$",
-      "description": "Direct no-redirect HTTPS base URL for official signed plugin update metadata and packages."
-    },
-    "officialPublicKey": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9+/]{42}[AQgw]=$",
-      "description": "Canonical Base64-encoded raw 32-byte Ed25519 public key for official uPic plugins."
+      "description": "HTTPS base URL for official plugin update metadata and packages."
     },
     "plugins": {
       "type": "array",
@@ -130,8 +124,6 @@
         "capabilities",
         "allowedHosts",
         "packageURL",
-        "updateURL",
-        "updatePublicKey",
         "sha256",
         "minSDKVersion"
       ],
@@ -223,18 +215,13 @@
           "type": "string",
           "format": "uri",
           "pattern": "^https://[^\\s@#]+\\.upicplugin(?:\\?[^\\s#]+)?$",
-          "description": "Direct no-redirect HTTPS URL serving the immutable .upicplugin ZIP archive (GitHub Releases redirect URLs are rejected)."
+          "description": "HTTPS URL serving the immutable .upicplugin ZIP archive (GitHub Releases, Cloudflare R2, or any public HTTPS CDN)."
         },
         "updateURL": {
-          "type": "string",
+          "type": ["string", "null"],
           "format": "uri",
           "pattern": "^https://[^\\s@#]+$",
-          "description": "Direct no-redirect HTTPS URL serving the Ed25519-signed UPicSignedPluginUpdate JSON envelope."
-        },
-        "updatePublicKey": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9+/]{42}[AQgw]=$",
-          "description": "Canonical Base64-encoded raw 32-byte Ed25519 public key matching manifest.updatePublicKey."
+          "description": "Optional HTTPS URL serving the plain { id, version, packageURL, sha256 } plugin update JSON (required for official plugins; optional or null for community plugins)."
         },
         "sha256": {
           "type": "string",
@@ -245,6 +232,22 @@
           "type": "integer",
           "enum": [1, 2],
           "description": "Minimum uPic host plugin protocol version (manifest.sdkVersion: 1 or 2)."
+        }
+      },
+      "if": {
+        "properties": {
+          "tier": {
+            "const": "official"
+          }
+        },
+        "required": ["tier"]
+      },
+      "then": {
+        "required": ["updateURL"],
+        "properties": {
+          "updateURL": {
+            "type": "string"
+          }
         }
       }
     }

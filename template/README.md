@@ -34,32 +34,34 @@ npm install --save-dev typescript
 npx --no-install tsc --project tsconfig.json
 ```
 
-## Signing Independent Updates
+## Release & Optional In-App Updates (Zero Signing Keys)
 
-Keep your Ed25519 PKCS#8 private key **outside Git** (for example in a password manager or GitHub Actions secret).
+Publish your plugin in 3 simple steps — no signing keys to manage:
 
-```sh
-# 1. Extract the raw 32-byte canonical Base64 public key and put it in manifest.json ("updatePublicKey")
-npx --no-install upic-plugin-sign public-key --private-key /path/to/ed25519-private.pem
+1. **Build & package**:
+   ```sh
+   npm i -D @upic/plugin-sdk
+   npx --no-install upic-plugin-build --plugin .
+   npx --no-install upic-plugin-package --plugin . --out ./dist
+   ```
+2. **Upload `./dist/<id>-<version>.upicplugin` to GitHub Releases** (or Cloudflare R2 / any public HTTPS host).
+   - Users can double-click the `.upicplugin` file to install it in uPic, or paste its HTTPS `.upicplugin` URL directly in uPic's Plugins view.
+3. **Optional — enable in-app updates**:
+   - Add `"updateURL"` in `manifest.json` (for example `https://raw.githubusercontent.com/<owner>/<repo>/main/update.json` or a GitHub Releases asset URL) and re-run `upic-plugin-package`.
+   - Generate a plain `{ id, version, packageURL, sha256 }` update JSON:
+     ```sh
+     npx --no-install upic-plugin-update generate \
+       --package ./dist/<id>-<version>.upicplugin \
+       --package-url https://github.com/<owner>/<repo>/releases/download/v<version>/<id>-<version>.upicplugin \
+       --out ./dist/<id>.json
 
-# 2. Set "updateURL" in manifest.json to your direct, no-redirect HTTPS endpoint, then rebuild & package
-npx --no-install upic-plugin-package --plugin . --out ./dist
+     # Verify the update JSON against the packaged archive
+     npx --no-install upic-plugin-update verify \
+       --metadata ./dist/<id>.json \
+       --package ./dist/<id>-<version>.upicplugin
+     ```
 
-# 3. Sign the packaged archive to produce your update envelope JSON
-npx --no-install upic-plugin-sign sign \
-  --private-key /path/to/ed25519-private.pem \
-  --package ./dist/<id>-<version>.upicplugin \
-  --package-url https://your-direct-cdn.example/plugins/<id>-<version>.upicplugin \
-  --out ./dist/<id>.json
-
-# 4. Verify the signed envelope before deploying
-npx --no-install upic-plugin-sign verify \
-  --metadata ./dist/<id>.json \
-  --public-key "<BASE64_PUBLIC_KEY>" \
-  --package ./dist/<id>-<version>.upicplugin
-```
-
-> **Important**: uPic's update downloader strictly **refuses HTTP redirects**. Never use GitHub Releases download links (`https://github.com/.../releases/download/...`) for `updateURL` or `packageURL`. Host both on a direct HTTPS host such as Cloudflare R2/Pages, GitHub Pages, `raw.githubusercontent.com`, or your own CDN.
+> **GitHub Releases Supported**: uPic safely follows HTTPS→HTTPS redirects (such as GitHub Releases `/releases/download/...`) and strictly verifies the archive's SHA-256 digest before installing. Non-HTTPS (`http://`) and localhost/private hosts are always rejected.
 
 ## Checklist Before Submitting to `gee1k/uPic-Plugins`
 

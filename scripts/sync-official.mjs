@@ -5,19 +5,18 @@
  *
  * Preserves all existing tier="community" entries in registry.json.
  */
-import { createHash, createPublicKey, verify } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { validateAll, validateEd25519PublicKey, validateHTTPSURL } from './validate-registry.mjs';
+import { validateAll, validateHTTPSURL } from './validate-registry.mjs';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = resolve(scriptDir, '..');
 
 const DEFAULT_UPDATE_BASE_URL = 'https://plugins.upic.svend.cc/updates';
-const DEFAULT_OFFICIAL_PUBLIC_KEY = 'l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=';
 
 const CANONICAL_OFFICIAL_ORDER = [
   'app.upic.s3',
@@ -53,36 +52,24 @@ function locatePackageFile(packagesDir, filename) {
   return null;
 }
 
-function verifyUpdateEnvelope(envelope, publicKeyBase64, expected) {
-  if (typeof envelope?.payload !== 'string' || typeof envelope?.signature !== 'string') {
-    throw new Error(`Invalid signed update envelope for ${expected.id}`);
+function verifyUpdateMetadata(metadata, expected) {
+  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
+    throw new Error(`Invalid update metadata JSON for ${expected.id}: expected a JSON object`);
   }
-  const payloadBytes = Buffer.from(envelope.payload, 'base64');
-  const signatureBytes = Buffer.from(envelope.signature, 'base64');
+  const allowedKeys = new Set(['id', 'version', 'packageURL', 'sha256']);
+  for (const key of Object.keys(metadata)) {
+    if (!allowedKeys.has(key)) {
+      throw new Error(`Unexpected key "${key}" in update metadata for ${expected.id}`);
+    }
+  }
   if (
-    payloadBytes.toString('base64') !== envelope.payload ||
-    signatureBytes.length !== 64 ||
-    signatureBytes.toString('base64') !== envelope.signature
-  ) {
-    throw new Error(`Malformed Base64 payload/signature in update envelope for ${expected.id}`);
-  }
-  const keyBytes = Buffer.from(publicKeyBase64, 'base64');
-  const publicKey = createPublicKey({
-    key: { kty: 'OKP', crv: 'Ed25519', x: keyBytes.toString('base64url') },
-    format: 'jwk',
-  });
-  if (!verify(null, payloadBytes, publicKey, signatureBytes)) {
-    throw new Error(`Ed25519 signature verification failed for ${expected.id}`);
-  }
-  const offer = JSON.parse(payloadBytes.toString('utf8'));
-  if (
-    offer.id !== expected.id ||
-    offer.version !== expected.version ||
-    offer.packageURL !== expected.packageURL ||
-    offer.sha256 !== expected.sha256
+    metadata.id !== expected.id ||
+    metadata.version !== expected.version ||
+    metadata.packageURL !== expected.packageURL ||
+    metadata.sha256 !== expected.sha256
   ) {
     throw new Error(
-      `Signed update envelope mismatch for ${expected.id}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(offer)}`,
+      `Update metadata mismatch for ${expected.id}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(metadata)}`,
     );
   }
 }
@@ -97,7 +84,6 @@ async function main(argv) {
       'updates-dir': { type: 'string' },
       registry: { type: 'string' },
       'update-base-url': { type: 'string' },
-      'official-public-key': { type: 'string' },
       'generated-at': { type: 'string' },
       check: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
@@ -114,10 +100,9 @@ async function main(argv) {
         '  --packages-dir <dir>         Directory containing <id>-<version>.upicplugin archives',
         '',
         'Optional:',
-        '  --updates-dir <dir>          Directory containing signed <id>.json envelopes to verify',
+        '  --updates-dir <dir>          Directory containing plain <id>.json update metadata files to verify',
         '  --registry <path>            Target registry.json path (default: ./registry.json)',
         `  --update-base-url <url>      Official update base URL (default: ${DEFAULT_UPDATE_BASE_URL})`,
-        `  --official-public-key <b64>  Official 32-byte Ed25519 public key (default: ${DEFAULT_OFFICIAL_PUBLIC_KEY})`,
         '  --generated-at <iso>         Explicit UTC ISO-8601 timestamp (default: now)',
         '  --check                      Verify registry.json is up to date without modifying it',
         '  -h, --help                   Show this help message',
@@ -136,21 +121,15 @@ async function main(argv) {
   const updateBaseURL = normalizeBaseURL(
     values['update-base-url'] ?? existingRegistry?.updateBaseURL ?? DEFAULT_UPDATE_BASE_URL,
   );
-  const officialPublicKey =
-    values['official-public-key'] ?? existingRegistry?.officialPublicKey ?? DEFAULT_OFFICIAL_PUBLIC_KEY;
 
   const baseURLCheck = validateHTTPSURL(updateBaseURL, {
-    directNoRedirect: true,
     requirePublicHost: true,
+    disallowShorteners: true,
     disallowTrailingSlash: true,
     disallowQuery: true,
   });
   if (baseURLCheck.error) {
     throw new Error(`Invalid --update-base-url: ${baseURLCheck.error}`);
-  }
-  const keyErr = validateEd25519PublicKey(officialPublicKey);
-  if (keyErr) {
-    throw new Error(`Invalid --official-public-key: ${keyErr}`);
   }
 
   const dirEntries = await readdir(officialDir, { withFileTypes: true });
@@ -188,19 +167,19 @@ async function main(argv) {
         `Manifest updateURL mismatch for ${manifest.id}: manifest has "${manifest.updateURL}", expected "${expectedUpdateURL}"`,
       );
     }
-    if (manifest.updatePublicKey && manifest.updatePublicKey !== officialPublicKey) {
+    if ('updatePublicKey' in manifest) {
       throw new Error(
-        `Manifest updatePublicKey mismatch for ${manifest.id}: manifest has "${manifest.updatePublicKey}", expected "${officialPublicKey}"`,
+        `Manifest for ${manifest.id} still contains legacy updatePublicKey; remove it before syncing`,
       );
     }
 
     if (updatesDir) {
-      const envelopePath = join(updatesDir, `${manifest.id}.json`);
-      if (!existsSync(envelopePath)) {
-        throw new Error(`Missing signed update envelope "${manifest.id}.json" in ${updatesDir}`);
+      const metadataPath = join(updatesDir, `${manifest.id}.json`);
+      if (!existsSync(metadataPath)) {
+        throw new Error(`Missing update metadata "${manifest.id}.json" in ${updatesDir}`);
       }
-      const envelope = await readJSON(envelopePath);
-      verifyUpdateEnvelope(envelope, officialPublicKey, {
+      const metadata = await readJSON(metadataPath);
+      verifyUpdateMetadata(metadata, {
         id: manifest.id,
         version: manifest.version,
         packageURL: expectedPackageURL,
@@ -237,7 +216,6 @@ async function main(argv) {
       allowedHosts: Array.isArray(manifest.allowedHosts) ? [...manifest.allowedHosts] : [],
       packageURL: expectedPackageURL,
       updateURL: expectedUpdateURL,
-      updatePublicKey: officialPublicKey,
       sha256,
       minSDKVersion: manifest.sdkVersion,
     });
@@ -264,7 +242,6 @@ async function main(argv) {
       values['generated-at'] ??
       (values.check && existingRegistry?.generatedAt ? existingRegistry.generatedAt : new Date().toISOString()),
     updateBaseURL,
-    officialPublicKey,
     plugins: [...officialEntries, ...preservedCommunity],
   };
 
