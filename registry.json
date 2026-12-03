@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T08:45:00.000Z",
+  "generatedAt": "2026-12-03T09:20:10.835Z",
   "updateBaseURL": "https://upic.svend.cc/plugins/updates",
   "officialPublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
   "plugins": [
@@ -32,7 +32,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.s3-0.1.10.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.s3.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "a5a91875b4df41e473242b1137519b0cb32d055e6f696cf6214514b0fa3fa0ea",
       "minSDKVersion": 2
     },
     {
@@ -63,7 +63,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.oss-0.1.9.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.oss.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "9b85a4ef4886313c34b003e6fd5ab997dd66595987059a4957c6039eab5b39b0",
       "minSDKVersion": 2
     },
     {
@@ -94,7 +94,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.cos-0.1.9.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.cos.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "fa35ecbd314da8f1f176817a6a2d221bf4f10e6f54cf25894658bcd93ebd69a3",
       "minSDKVersion": 2
     },
     {
@@ -127,7 +127,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.qiniu-0.1.9.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.qiniu.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "49fd15d2cf110f870d1588d4a2748254b7187431932d5e1105c0403a395fdc7d",
       "minSDKVersion": 2
     },
     {
@@ -158,7 +158,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.see-0.1.7.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.see.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "6b34f23451c7eecae906706c09b86713c955c0782ce8b68835f3ef38861279e5",
       "minSDKVersion": 2
     },
     {
@@ -189,7 +189,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.imgur-0.1.7.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.imgur.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "9560a639eaea25bca1faa24a17512d13575bdff66e7691eb1d5cc8e4f69aa599",
       "minSDKVersion": 2
     },
     {
@@ -222,7 +222,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.github-0.1.1.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.github.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "52b6a88330d4ab1fac33289a67eead8fa7627cfc5be8846cef7da61d8c3fda92",
       "minSDKVersion": 2
     },
     {
@@ -252,7 +252,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.lsky-0.1.1.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.lsky.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "845a38e16a6ab9972bfad0f632de326cbc26b384a1078bce2b8668006f819305",
       "minSDKVersion": 2
     },
     {
@@ -283,7 +283,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.webdav-0.1.1.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.webdav.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "b08c3706f73129ea1aafa644d635034da7f5558e0327860f6d1ecc7bdf18f0d7",
       "minSDKVersion": 2
     },
     {
@@ -313,7 +313,7 @@
       "packageURL": "https://upic.svend.cc/plugins/updates/packages/app.upic.custom-http-0.1.1.upicplugin",
       "updateURL": "https://upic.svend.cc/plugins/updates/app.upic.custom-http.json",
       "updatePublicKey": "l9IMzf9dc2yGEBlmqrBJMaFC0YEqltAVWfHkTcRlWp4=",
-      "sha256": "pending",
+      "sha256": "b088ff8fd2d61f4a170895306e7b8ffad911c460ab9257fd7e0f69f28277edde",
       "minSDKVersion": 2
     }
   ]
