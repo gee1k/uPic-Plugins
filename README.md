@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://upic.svend.cc/en/plugins/">Plugin Directory</a> ·
   <a href="https://github.com/gee1k/uPic">uPic</a> ·
+  <a href="https://github.com/gee1k/uPic-Integrations">Integrations</a> ·
   <a href="registry.json">Registry JSON</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -23,16 +24,16 @@ Maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlu
 
 | Plugin | ID | Version | Remote Delete | Update JSON |
 | --- | --- | --- | :---: | --- |
-| **S3-Compatible Storage** | `app.upic.s3` | `1.0.0` | Yes | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
-| **Alibaba Cloud OSS** | `app.upic.oss` | `1.0.0` | Yes | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
-| **Tencent Cloud COS** | `app.upic.cos` | `1.0.0` | Yes | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
-| **Qiniu Kodo** | `app.upic.qiniu` | `1.0.0` | Yes | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
-| **GitHub** | `app.upic.github` | `1.0.0` | Yes | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **S3-Compatible Storage** | `app.upic.s3` | `1.0.1` | Yes | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **Alibaba Cloud OSS** | `app.upic.oss` | `1.0.1` | Yes | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **Tencent Cloud COS** | `app.upic.cos` | `1.0.1` | Yes | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **Qiniu Kodo** | `app.upic.qiniu` | `1.0.1` | Yes | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | `1.0.1` | Yes | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
 | **Imgur** | `app.upic.imgur` | `1.0.0` | No | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
-| **Lsky Pro** | `app.upic.lsky` | `1.0.0` | Yes | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **Lsky Pro** | `app.upic.lsky` | `1.0.1` | Yes | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
 | **S.EE** | `app.upic.see` | `1.0.0` | No | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
-| **WebDAV** | `app.upic.webdav` | `1.0.0` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
-| **Custom HTTP API** | `app.upic.custom-http` | `1.0.0` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
+| **WebDAV** | `app.upic.webdav` | `1.0.1` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **Custom HTTP API** | `app.upic.custom-http` | `1.0.1` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 ## Quick Start
 

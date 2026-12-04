@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://upic.svend.cc/plugins/">插件目录</a> ·
   <a href="https://github.com/gee1k/uPic">uPic</a> ·
+  <a href="https://github.com/gee1k/uPic-Integrations">生态集成</a> ·
   <a href="registry.json">注册表 JSON</a> ·
   <a href="CONTRIBUTING.md">贡献指南</a>
 </p>
@@ -23,16 +24,16 @@
 
 | 插件 | ID | 版本 | 远端删除 | 更新 JSON |
 | --- | --- | --- | :---: | --- |
-| **S3 兼容存储** | `app.upic.s3` | `1.0.0` | 支持 | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
-| **阿里云 OSS** | `app.upic.oss` | `1.0.0` | 支持 | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
-| **腾讯云 COS** | `app.upic.cos` | `1.0.0` | 支持 | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
-| **七牛云 Kodo** | `app.upic.qiniu` | `1.0.0` | 支持 | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
-| **GitHub** | `app.upic.github` | `1.0.0` | 支持 | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **S3 兼容存储** | `app.upic.s3` | `1.0.1` | 支持 | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **阿里云 OSS** | `app.upic.oss` | `1.0.1` | 支持 | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **腾讯云 COS** | `app.upic.cos` | `1.0.1` | 支持 | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **七牛云 Kodo** | `app.upic.qiniu` | `1.0.1` | 支持 | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | `1.0.1` | 支持 | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
 | **Imgur** | `app.upic.imgur` | `1.0.0` | 不支持 | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
-| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | `1.0.0` | 支持 | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | `1.0.1` | 支持 | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
 | **S.EE** | `app.upic.see` | `1.0.0` | 不支持 | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
-| **WebDAV** | `app.upic.webdav` | `1.0.0` | 支持 | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
-| **自定义 HTTP 接口** | `app.upic.custom-http` | `1.0.0` | 不支持 | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
+| **WebDAV** | `app.upic.webdav` | `1.0.1` | 支持 | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **自定义 HTTP 接口** | `app.upic.custom-http` | `1.0.1` | 不支持 | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 ## 快速开始
 
