@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:44:11.569Z",
+  "generatedAt": "2026-12-10T12:51:30.229Z",
   "updateBaseURL": "https://plugins.upic.svend.cc/updates",
   "plugins": [
     {
@@ -15,7 +15,7 @@
         "en": "Upload to Cloudflare R2, Amazon S3, MinIO, and other S3-compatible services.",
         "zh-Hans": "上传到 Cloudflare R2、Amazon S3、MinIO 等 S3 兼容存储。"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -28,9 +28,9 @@
         "object.delete"
       ],
       "allowedHosts": [],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.s3-1.0.1.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.s3-1.0.2.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.s3.json",
-      "sha256": "5b0a66ccb1bd7f54267b16229ab6806ea939d8ac32f87af614f78d099082550b",
+      "sha256": "c1f500ca816babbc21f3fd31b56d61c71d04d85806db20cae3ae9366b80824a5",
       "minSDKVersion": 2
     },
     {
@@ -45,7 +45,7 @@
         "en": "Upload to Alibaba Cloud OSS using your own domain.",
         "zh-Hans": "上传到阿里云 OSS 存储桶，使用自定义域名分享。"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -58,9 +58,9 @@
         "object.delete"
       ],
       "allowedHosts": [],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.oss-1.0.1.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.oss-1.0.2.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.oss.json",
-      "sha256": "270da95424297f668759a3a83b1ff04d862e34ea5d7771fb3ddf4dc326fd95d2",
+      "sha256": "67f268dda2077dc7085a594b811387386140c12fc3420ee3345034aa9e292b38",
       "minSDKVersion": 2
     },
     {
@@ -75,7 +75,7 @@
         "en": "Upload to Tencent Cloud COS using your own domain.",
         "zh-Hans": "上传到腾讯云 COS 存储桶，使用自定义域名分享。"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -88,9 +88,9 @@
         "object.delete"
       ],
       "allowedHosts": [],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.cos-1.0.1.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.cos-1.0.2.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.cos.json",
-      "sha256": "d841013173c64a00c84a29322344a0c0bb334035425e6b1b2bc234bb71eb41a8",
+      "sha256": "cb3a7fc07a4ad666505ecd50096987f68b563492a8c974a74ed260a398794a0c",
       "minSDKVersion": 2
     },
     {
@@ -105,7 +105,7 @@
         "en": "Upload to Qiniu Kodo and share direct file links.",
         "zh-Hans": "上传到七牛云存储空间，生成直接访问链接。"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -120,9 +120,9 @@
       "allowedHosts": [
         "rs.qiniuapi.com"
       ],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.qiniu-1.0.0.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.qiniu-1.0.1.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.qiniu.json",
-      "sha256": "22b1ad9e9ce5ed238b365481785b99cd53103fee1004fb3eedcc0148c3356100",
+      "sha256": "6db56a3c93f545cc37f16a83cf6da6c79e506342f89a2bce120b855523a210ea",
       "minSDKVersion": 2
     },
     {
@@ -229,7 +229,7 @@
         "en": "Upload images and files to S.EE.",
         "zh-Hans": "上传图片与文件到 S.EE。"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -242,9 +242,9 @@
       "allowedHosts": [
         "s.ee"
       ],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.see-1.0.0.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.see-1.0.1.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.see.json",
-      "sha256": "9f82b5bd67c7fd19aa99357a1458bcd51cb22f7031642a00408d1a9385b18ade",
+      "sha256": "769e40d6de7e8b495184e7d24a801c20400e1f71e10c1e00bd7d121aa05412ff",
       "minSDKVersion": 2
     },
     {
