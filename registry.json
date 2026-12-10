@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T04:55:55.933Z",
+  "generatedAt": "2026-12-10T03:44:11.569Z",
   "updateBaseURL": "https://plugins.upic.svend.cc/updates",
   "plugins": [
     {
@@ -164,12 +164,12 @@
         "en": "Imgur",
         "zh-Hans": "Imgur"
       },
-      "description": "Upload images anonymously or to your Imgur account.",
+      "description": "Upload images anonymously or to your Imgur account, with OAuth refresh token renewal and album targeting.",
       "localizedDescriptions": {
-        "en": "Upload images anonymously or to your Imgur account.",
-        "zh-Hans": "匿名上传图片，或使用访问令牌上传到 Imgur 账号。"
+        "en": "Upload images anonymously or to your Imgur account, with OAuth refresh token renewal and album targeting.",
+        "zh-Hans": "匿名或账号上传图片到 Imgur，支持 Refresh Token 自动刷新与指定相册上传。"
       },
-      "version": "1.0.1",
+      "version": "1.1.0",
       "tier": "official",
       "builtIn": true,
       "author": "uPic",
@@ -177,14 +177,15 @@
       "homepage": "https://apidocs.imgur.com/",
       "repository": "https://github.com/gee1k/uPic/tree/main/OfficialPlugins/imgur",
       "capabilities": [
-        "metadata.localization"
+        "metadata.localization",
+        "upload.steps"
       ],
       "allowedHosts": [
         "api.imgur.com"
       ],
-      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.imgur-1.0.1.upicplugin",
+      "packageURL": "https://plugins.upic.svend.cc/updates/packages/app.upic.imgur-1.1.0.upicplugin",
       "updateURL": "https://plugins.upic.svend.cc/updates/app.upic.imgur.json",
-      "sha256": "e6bc927208984c3aeb5240ba98091f9805520654d720cdb20418b74250c4c408",
+      "sha256": "6367b447b5cba7c7c27055be0a968c407b82b1826e852b18da1ecd53aedcbb00",
       "minSDKVersion": 2
     },
     {

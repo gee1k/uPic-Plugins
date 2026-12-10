@@ -25,6 +25,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'crypto.ecdsa.p256.sha256',
   'crypto.pbkdf2.sha256',
   'upload.naming',
+  'upload.steps',
   'metadata.localization',
   'object.delete',
 ]);
