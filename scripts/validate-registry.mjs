@@ -22,6 +22,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'crypto.chacha20poly1305',
   'crypto.bytes',
   'config.multiline',
+  'config.presets',
   'crypto.ecdsa.p256.sha256',
   'crypto.pbkdf2.sha256',
   'upload.naming',
@@ -378,20 +379,54 @@ function validateCapabilities(capabilities, minSDKVersion, context, errors) {
 function localizationSlots(manifest) {
   const label = { limit: 100, nonempty: true };
   const longText = { limit: 4000, nonempty: false };
+  const placeholder = { limit: 1000, nonempty: false };
   const slots = new Map([
     ['plugin.name', label],
     ['plugin.description', longText],
   ]);
+  const addComposer = (composer, prefix) => {
+    for (const part of composer?.parts ?? []) {
+      if (!part || typeof part.id !== 'string') continue;
+      const p = `${prefix}.parts.${part.id}`;
+      slots.set(`${p}.label`, label);
+      slots.set(`${p}.help`, longText);
+      slots.set(`${p}.placeholder`, placeholder);
+      for (const option of part.options ?? []) {
+        if (option && typeof option.value === 'string') {
+          slots.set(`${p}.options.${option.value}.label`, label);
+        }
+      }
+    }
+  };
   for (const field of manifest.fields ?? []) {
     if (!field || typeof field.id !== 'string') continue;
     slots.set(`fields.${field.id}.label`, label);
     slots.set(`fields.${field.id}.help`, longText);
-    slots.set(`fields.${field.id}.placeholder`, { limit: 1000, nonempty: false });
+    slots.set(`fields.${field.id}.placeholder`, placeholder);
     for (const option of field.options ?? []) {
       if (option && typeof option.value === 'string') {
         slots.set(`fields.${field.id}.options.${option.value}.label`, label);
       }
     }
+  }
+  if (manifest.endpointComposer) addComposer(manifest.endpointComposer, 'endpointComposer');
+  for (const preset of manifest.presets ?? []) {
+    if (!preset || typeof preset.id !== 'string') continue;
+    const pp = `presets.${preset.id}`;
+    slots.set(`${pp}.name`, label);
+    slots.set(`${pp}.subtitle`, { limit: 400, nonempty: false });
+    for (const [fieldID, override] of Object.entries(preset.fieldOverrides ?? {})) {
+      const fp = `${pp}.fields.${fieldID}`;
+      slots.set(`${fp}.label`, label);
+      slots.set(`${fp}.help`, longText);
+      slots.set(`${fp}.placeholder`, placeholder);
+      for (const option of override?.options ?? []) {
+        if (option && typeof option.value === 'string') {
+          slots.set(`${fp}.options.${option.value}.label`, label);
+        }
+      }
+    }
+    if (preset.endpointComposer) addComposer(preset.endpointComposer, `${pp}.endpointComposer`);
   }
   return slots;
 }
