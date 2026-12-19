@@ -13,6 +13,7 @@ cd plugins/my-plugin
 npm install
 
 # 2. Edit manifest.json, locales/{en,zh-Hans}.json, and plugin.mjs
+# Set minHostVersion to the oldest uPic version supported by this release.
 
 # 3. Build plugin.js and package the .upicplugin archive
 npx --no-install upic-plugin-build --plugin .
@@ -34,8 +35,10 @@ npx --no-install tsc --project tsconfig.json
 
 ## Release & In-App Updates
 
+Set `updateURL` before packaging if you offer in-app updates. Bump the plugin version for every content or minimum host change. For existing feeds, add `--previous ./previous.json` to the generate command to preserve compatible releases.
+
 1. Upload `./dist/<id>-<version>.upicplugin` to **GitHub Releases** (or any public HTTPS host). Users can double-click the file or paste its HTTPS URL in uPic.
-2. *(Optional)* To support in-app updates, add `"updateURL"` to `manifest.json`, re-run `upic-plugin-package`, and generate the update JSON:
+2. If you offer updates, generate and verify the update JSON.
 
 ```sh
 npx --no-install upic-plugin-update generate \

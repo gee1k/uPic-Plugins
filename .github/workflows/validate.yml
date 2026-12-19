@@ -31,6 +31,9 @@ jobs:
       - name: Validate schema, registry.json, template/, and plugin metadata
         run: node scripts/validate-registry.mjs
 
+      - name: Test version and host validation
+        run: node --test scripts/registry.test.mjs
+
       - name: Discover community plugin directories
         id: discover
         shell: bash

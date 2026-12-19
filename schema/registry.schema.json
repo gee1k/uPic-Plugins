@@ -107,6 +107,7 @@
         "object.delete"
       ]
     },
+    "host": { "type": "string", "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$" },
     "pluginEntry": {
       "type": "object",
       "additionalProperties": false,
@@ -126,8 +127,7 @@
         "capabilities",
         "allowedHosts",
         "packageURL",
-        "sha256",
-        "minSDKVersion"
+        "sha256"
       ],
       "properties": {
         "id": {
@@ -159,6 +159,11 @@
           "type": "string",
           "pattern": "^(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})$",
           "description": "Plugin version in major.minor.patch format."
+        },
+        "minHostVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})$",
+          "description": "Minimum uPic app version in major.minor.patch format."
         },
         "tier": {
           "type": "string",
@@ -207,11 +212,7 @@
           "type": "array",
           "maxItems": 64,
           "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$"
-          },
-          "description": "Explicit static HTTPS hostnames permitted by manifest.allowedHosts (no wildcards, no URL schemes)."
+          "description": "Static HTTPS hosts from the manifest. Only official Qiniu may list *.qiniuapi.com."
         },
         "packageURL": {
           "type": "string",
@@ -223,19 +224,29 @@
           "type": ["string", "null"],
           "format": "uri",
           "pattern": "^https://[^\\s@#]+$",
-          "description": "Optional HTTPS URL to the { id, version, packageURL, sha256 } update JSON (required for official plugins)."
+          "description": "Optional HTTPS URL to the update index with optional versioned releases (required for official plugins)."
         },
         "sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",
           "description": "Lowercase 64-character hex SHA-256 digest of the .upicplugin archive at packageURL."
-        },
-        "minSDKVersion": {
-          "type": "integer",
-          "enum": [1, 2],
-          "description": "Minimum uPic plugin SDK version (manifest.sdkVersion)."
         }
       },
+      "allOf": [
+        {
+          "if": { "properties": { "tier": { "const": "community" } } },
+          "then": { "required": ["minHostVersion"] }
+        },
+        {
+          "if": { "properties": { "tier": { "const": "official" }, "id": { "const": "app.upic.qiniu" } } },
+          "then": {
+            "properties": {
+              "allowedHosts": { "items": { "anyOf": [{ "$ref": "#/$defs/host" }, { "const": "*.qiniuapi.com" }] } }
+            }
+          },
+          "else": { "properties": { "allowedHosts": { "items": { "$ref": "#/$defs/host" } } } }
+        }
+      ],
       "if": {
         "properties": {
           "tier": {

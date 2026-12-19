@@ -6,12 +6,13 @@
  * Preserves all existing tier="community" entries in registry.json.
  */
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { validateAll, validateHTTPSURL } from './validate-registry.mjs';
+import { STRICT_SEMVER_RE, validateAll, validateHTTPSURL } from './validate-registry.mjs';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = resolve(scriptDir, '..');
@@ -40,6 +41,11 @@ function normalizeBaseURL(url) {
   return url.replace(/\/+$/, '');
 }
 
+function compareVersion(a, b) {
+  const left = a.split('.').map(Number), right = b.split('.').map(Number);
+  return left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+}
+
 async function readJSON(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
@@ -56,18 +62,26 @@ function verifyUpdateMetadata(metadata, expected) {
   if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
     throw new Error(`Invalid update metadata JSON for ${expected.id}: expected a JSON object`);
   }
-  const allowedKeys = new Set(['id', 'version', 'packageURL', 'sha256']);
-  for (const key of Object.keys(metadata)) {
-    if (!allowedKeys.has(key)) {
-      throw new Error(`Unexpected key "${key}" in update metadata for ${expected.id}`);
-    }
+  const { releases = [], ...legacy } = metadata;
+  if (!Array.isArray(releases) || ('releases' in metadata && releases.length === 0)) {
+    throw new Error(`Invalid releases for ${expected.id}`);
   }
-  if (
-    metadata.id !== expected.id ||
-    metadata.version !== expected.version ||
-    metadata.packageURL !== expected.packageURL ||
-    metadata.sha256 !== expected.sha256
-  ) {
+  const versions = new Set();
+  const offers = [...releases];
+  if (Object.keys(legacy).length) offers.push(legacy);
+  const fields = ['id', 'version', 'packageURL', 'sha256', 'minHostVersion'];
+  for (const offer of offers) {
+    if (!offer || offer.id !== expected.id || Object.keys(offer).some(key => !fields.includes(key))
+        || typeof offer.version !== 'string' || !STRICT_SEMVER_RE.test(offer.version) || versions.has(offer.version)
+        || typeof offer.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(offer.sha256) || validateHTTPSURL(offer.packageURL).error
+        || (offer === legacy ? 'minHostVersion' in offer
+          : typeof offer.minHostVersion !== 'string' || !STRICT_SEMVER_RE.test(offer.minHostVersion))) {
+      throw new Error(`Invalid release for ${expected.id}`);
+    }
+    versions.add(offer.version);
+  }
+  offers.sort((a, b) => compareVersion(b.version, a.version));
+  if (!offers.length || fields.some(key => offers[0][key] !== expected[key])) {
     throw new Error(
       `Update metadata mismatch for ${expected.id}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(metadata)}`,
     );
@@ -145,6 +159,13 @@ async function main(argv) {
     if (!existsSync(manifestPath)) continue;
 
     const manifest = await readJSON(manifestPath);
+    if (manifest.id !== `app.upic.${slug}`) throw new Error(`Unexpected plugin ID for ${slug}`);
+    if (typeof manifest.version !== 'string' || !STRICT_SEMVER_RE.test(manifest.version)) {
+      throw new Error(`Invalid version for ${manifest.id}`);
+    }
+    if (typeof manifest.minHostVersion !== 'string' || !STRICT_SEMVER_RE.test(manifest.minHostVersion)) {
+      throw new Error(`Invalid minHostVersion for ${manifest.id}`);
+    }
     const enPath = join(pluginDir, 'locales', 'en.json');
     const zhPath = join(pluginDir, 'locales', 'zh-Hans.json');
     const en = existsSync(enPath) ? await readJSON(enPath) : {};
@@ -158,6 +179,15 @@ async function main(argv) {
 
     const archiveBytes = await readFile(packagePath);
     const sha256 = createHash('sha256').update(archiveBytes).digest('hex');
+
+    const prior = existingRegistry?.plugins?.find(p => p.id === manifest.id);
+    if (prior && (typeof prior.version !== 'string' || !STRICT_SEMVER_RE.test(prior.version))) {
+      throw new Error(`Invalid registry version for ${manifest.id}`);
+    }
+    if (prior && (compareVersion(prior.version, manifest.version) > 0 ||
+        (prior.version === manifest.version && (prior.sha256 !== sha256 || prior.minHostVersion !== manifest.minHostVersion)))) {
+      throw new Error(`Refusing a downgrade or same-version replacement for ${manifest.id}`);
+    }
 
     const expectedUpdateURL = `${updateBaseURL}/${manifest.id}.json`;
     const expectedPackageURL = `${updateBaseURL}/packages/${filename}`;
@@ -182,6 +212,7 @@ async function main(argv) {
       verifyUpdateMetadata(metadata, {
         id: manifest.id,
         version: manifest.version,
+        minHostVersion: manifest.minHostVersion,
         packageURL: expectedPackageURL,
         sha256,
       });
@@ -206,6 +237,7 @@ async function main(argv) {
         'zh-Hans': zhDescription,
       },
       version: manifest.version,
+      minHostVersion: manifest.minHostVersion,
       tier: 'official',
       builtIn: true,
       author: manifest.publisher || 'uPic',
@@ -217,12 +249,15 @@ async function main(argv) {
       packageURL: expectedPackageURL,
       updateURL: expectedUpdateURL,
       sha256,
-      minSDKVersion: manifest.sdkVersion,
     });
   }
 
   if (officialEntries.length === 0) {
     throw new Error(`No official plugins found under ${officialDir}`);
+  }
+
+  if (!CANONICAL_OFFICIAL_ORDER.every(id => officialEntries.some(entry => entry.id === id))) {
+    throw new Error('Incomplete official plugin set');
   }
 
   officialEntries.sort((a, b) => {
@@ -233,19 +268,31 @@ async function main(argv) {
   const preservedCommunity = Array.isArray(existingRegistry?.plugins)
     ? existingRegistry.plugins
         .filter(entry => entry && entry.tier === 'community')
-        .sort((a, b) => String(a.id).localeCompare(String(b.id)))
     : [];
 
+  const plugins = [...officialEntries, ...preservedCommunity];
+  const unchanged = existingRegistry?.updateBaseURL === updateBaseURL && isDeepStrictEqual(existingRegistry.plugins, plugins);
   const nextRegistry = {
     schemaVersion: 1,
     generatedAt:
       values['generated-at'] ??
-      (values.check && existingRegistry?.generatedAt ? existingRegistry.generatedAt : new Date().toISOString()),
+      ((values.check || unchanged) && existingRegistry?.generatedAt ? existingRegistry.generatedAt : new Date().toISOString()),
     updateBaseURL,
-    plugins: [...officialEntries, ...preservedCommunity],
+    plugins,
   };
 
   const formatted = JSON.stringify(nextRegistry, null, 2) + '\n';
+
+  const validation = await validateAll({
+    registry: nextRegistry,
+    schemaPath: join(defaultRepoRoot, 'schema/registry.schema.json'),
+    pluginsDir: join(defaultRepoRoot, 'plugins'),
+    templateDir: join(defaultRepoRoot, 'template'),
+    allowPendingSha: false,
+  });
+  if (!validation.ok) {
+    throw new Error(`Generated registry.json failed validation:\n  - ${validation.errors.join('\n  - ')}`);
+  }
 
   if (values.check) {
     const current = existsSync(registryPath) ? await readFile(registryPath, 'utf8') : '';
@@ -261,17 +308,6 @@ async function main(argv) {
   }
 
   await writeFile(registryPath, formatted, 'utf8');
-
-  const validation = await validateAll({
-    registryPath,
-    schemaPath: join(defaultRepoRoot, 'schema/registry.schema.json'),
-    pluginsDir: join(defaultRepoRoot, 'plugins'),
-    templateDir: join(defaultRepoRoot, 'template'),
-    allowPendingSha: false,
-  });
-  if (!validation.ok) {
-    throw new Error(`Generated registry.json failed validation:\n  - ${validation.errors.join('\n  - ')}`);
-  }
 
   console.log(
     `Synced ${officialEntries.length} official plugin(s) (preserved ${preservedCommunity.length} community plugin(s)) -> ${registryPath}`,

@@ -22,18 +22,18 @@
 
 维护于 [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins) 并随 uPic 内置分发。在线更新托管于 `https://plugins.upic.svend.cc/updates/`（索引：`https://plugins.upic.svend.cc/registry.json`）。
 
-| 插件 | ID | 版本 | 远端删除 | 更新 JSON |
-| --- | --- | --- | :---: | --- |
-| **S3 兼容存储** | `app.upic.s3` | `1.2.0` | 支持 | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
-| **阿里云 OSS** | `app.upic.oss` | `1.1.1` | 支持 | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
-| **腾讯云 COS** | `app.upic.cos` | `1.1.1` | 支持 | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
-| **七牛云 Kodo** | `app.upic.qiniu` | `1.1.1` | 支持 | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
-| **GitHub** | `app.upic.github` | `1.0.3` | 支持 | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
-| **Imgur** | `app.upic.imgur` | `1.1.2` | 不支持 | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
-| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | `1.0.3` | 支持 | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
-| **S.EE** | `app.upic.see` | `1.0.3` | 不支持 | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
-| **WebDAV** | `app.upic.webdav` | `1.0.3` | 支持 | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
-| **自定义 HTTP 接口** | `app.upic.custom-http` | `1.0.3` | 不支持 | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
+| 插件 | ID | 远端删除 | 更新 JSON |
+| --- | --- | :---: | --- |
+| **S3 兼容存储** | `app.upic.s3` | 支持 | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **阿里云 OSS** | `app.upic.oss` | 支持 | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **腾讯云 COS** | `app.upic.cos` | 支持 | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **七牛云 Kodo** | `app.upic.qiniu` | 支持 | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | 支持 | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **Imgur** | `app.upic.imgur` | 不支持 | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
+| **兰空图床 (Lsky Pro)** | `app.upic.lsky` | 支持 | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **S.EE** | `app.upic.see` | 不支持 | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
+| **WebDAV** | `app.upic.webdav` | 支持 | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **自定义 HTTP 接口** | `app.upic.custom-http` | 不支持 | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 ## 快速开始
 
@@ -63,15 +63,14 @@ npx --no-install upic-plugin-update generate \
 
 ```sh
 node scripts/validate-registry.mjs
+node --test scripts/registry.test.mjs
 ```
 
-维护者从 `gee1k/uPic` 同步官方插件发布元数据：
+## 官方插件同步
 
-```sh
-node scripts/sync-official.mjs \
-  --official-dir /path/to/uPic/OfficialPlugins \
-  --packages-dir /path/to/packages
-```
+[主仓库的 Publish Plugins](https://github.com/gee1k/uPic/actions/workflows/plugin-artifacts.yml) 在 main 手动运行一次，自动发布有变化的安装包、更新索引和两份目录。版本、最低 uPic 版本及下载地址见 [registry.json](registry.json)。同步只重新生成官方条目，保留社区条目。这里的 `validate.yml` 在 main 推送、PR 和手动运行时执行校验。
+
+每个新插件版本都在清单与目录中填写相同的 `minHostVersion`。uPic 读取对应的 `updateURL`，选择当前应用可用的最高插件版本。详情见[发布手册](https://github.com/gee1k/uPic/blob/main/docs/release/app-and-plugins.md)。
 
 ## 贡献与许可
 

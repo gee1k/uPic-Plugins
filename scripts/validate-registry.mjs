@@ -32,7 +32,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
 ]);
 
 const SUPPORTED_CAPABILITY_SET = new Set(SUPPORTED_CAPABILITIES);
-const STRICT_SEMVER_RE = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/;
+export const STRICT_SEMVER_RE = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/;
 const PLUGIN_ID_RE = /^[a-z0-9][a-z0-9.-]{1,79}$/;
 const LOCALE_CODE_RE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 const SHA256_RE = /^[a-f0-9]{64}$/;
@@ -92,11 +92,11 @@ const REQUIRED_PLUGIN_ENTRY_KEYS = new Set([
   'allowedHosts',
   'packageURL',
   'sha256',
-  'minSDKVersion',
 ]);
 
 const OPTIONAL_PLUGIN_ENTRY_KEYS = new Set([
   'updateURL',
+  'minHostVersion',
 ]);
 
 const PLUGIN_ENTRY_KEYS = new Set([
@@ -266,13 +266,13 @@ export function validateHTTPSURL(value, opts = {}) {
 }
 
 /**
- * Validate allowedHosts with strict safety rules (no wildcards, no http/schemes, no paths/ports).
+ * Only the official Qiniu entry may list its regional management API wildcard.
  * @param {unknown} hosts
  * @param {string} context
  * @param {string[]} errors
- * @param {{ requirePublicHost?: boolean }} [opts]
+ * @param {{ requirePublicHost?: boolean, qiniuRegions?: boolean }} [opts]
  */
-function validateAllowedHosts(hosts, context, errors, { requirePublicHost = true } = {}) {
+function validateAllowedHosts(hosts, context, errors, { requirePublicHost = true, qiniuRegions = false } = {}) {
   if (!Array.isArray(hosts)) {
     errors.push(`${context}.allowedHosts must be an array`);
     return;
@@ -285,6 +285,11 @@ function validateAllowedHosts(hosts, context, errors, { requirePublicHost = true
     const loc = `${context}.allowedHosts[${index}]`;
     if (typeof host !== 'string' || !host) {
       errors.push(`${loc} must be a non-empty string`);
+      continue;
+    }
+    if (qiniuRegions && host === '*.qiniuapi.com') {
+      if (seen.has(host)) errors.push(`${loc} ("${host}") is duplicated`);
+      seen.add(host);
       continue;
     }
     if (host.includes('*')) {
@@ -354,7 +359,13 @@ function validateSemver(version, context, errors) {
   return true;
 }
 
-function validateCapabilities(capabilities, minSDKVersion, context, errors) {
+function validateHostVersion(value, context, errors) {
+  if (typeof value !== 'string' || !STRICT_SEMVER_RE.test(value)) {
+    errors.push(`${context}.minHostVersion must be strict major.minor.patch`);
+  }
+}
+
+function validateCapabilities(capabilities, context, errors) {
   if (!Array.isArray(capabilities)) {
     errors.push(`${context} must be an array`);
     return;
@@ -370,9 +381,6 @@ function validateCapabilities(capabilities, minSDKVersion, context, errors) {
       errors.push(`${context}[${index}] ("${cap}") is duplicated`);
     }
     seen.add(cap);
-  }
-  if (capabilities.length > 0 && minSDKVersion !== 2) {
-    errors.push(`${context} requires sdkVersion/minSDKVersion 2 when non-empty`);
   }
 }
 
@@ -499,9 +507,7 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
   }
   validateSemver(manifest.version, mCtx, errors);
 
-  if (![1, 2].includes(manifest.sdkVersion)) {
-    errors.push(`${mCtx}.sdkVersion must be 1 or 2 (plugin protocol version, not npm SDK semver)`);
-  }
+  if ('sdkVersion' in manifest) errors.push(`${mCtx}: remove obsolete sdkVersion`);
   if (typeof manifest.name !== 'string' || !manifest.name.trim() || scalarLength(manifest.name) > 100) {
     errors.push(`${mCtx}.name must be a non-empty string of at most 100 characters`);
   }
@@ -520,16 +526,17 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
   }
 
   const requiredCaps = manifest.requiredCapabilities ?? [];
-  validateCapabilities(requiredCaps, manifest.sdkVersion, `${mCtx}.requiredCapabilities`, errors);
+  validateHostVersion(manifest.minHostVersion, mCtx, errors);
+  validateCapabilities(requiredCaps, `${mCtx}.requiredCapabilities`, errors);
 
   if (manifest.fileSaveCapability != null) {
     if (!['serverAssigned', 'filename', 'objectKey'].includes(manifest.fileSaveCapability)) {
       errors.push(`${mCtx}.fileSaveCapability must be "serverAssigned", "filename", or "objectKey"`);
     } else if (
       manifest.fileSaveCapability !== 'serverAssigned' &&
-      (manifest.sdkVersion !== 2 || !Array.isArray(requiredCaps) || !requiredCaps.includes('upload.naming'))
+      (!Array.isArray(requiredCaps) || !requiredCaps.includes('upload.naming'))
     ) {
-      errors.push(`${mCtx}.fileSaveCapability="${manifest.fileSaveCapability}" requires sdkVersion 2 and "upload.naming" in requiredCapabilities`);
+      errors.push(`${mCtx}.fileSaveCapability="${manifest.fileSaveCapability}" requires "upload.naming" in requiredCapabilities`);
     }
   }
 
@@ -572,9 +579,9 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
           errors.push(`${fCtx}.multiline must be a boolean on a text or secret field`);
         } else if (
           field.multiline === true &&
-          (manifest.sdkVersion !== 2 || !Array.isArray(requiredCaps) || !requiredCaps.includes('config.multiline'))
+          (!Array.isArray(requiredCaps) || !requiredCaps.includes('config.multiline'))
         ) {
-          errors.push(`${fCtx}.multiline=true requires sdkVersion 2 and "config.multiline" in requiredCapabilities`);
+          errors.push(`${fCtx}.multiline=true requires "config.multiline" in requiredCapabilities`);
         }
       }
       for (const optKey of ['placeholder', 'defaultValue', 'help']) {
@@ -630,8 +637,8 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
   if (!isPlainObject(manifest.localizations)) {
     errors.push(`${mCtx}.localizations must declare "en" and "zh-Hans" catalogs`);
   } else {
-    if (manifest.sdkVersion !== 2 || !Array.isArray(requiredCaps) || !requiredCaps.includes('metadata.localization')) {
-      errors.push(`${mCtx}.localizations requires sdkVersion 2 and "metadata.localization" in requiredCapabilities`);
+    if (!Array.isArray(requiredCaps) || !requiredCaps.includes('metadata.localization')) {
+      errors.push(`${mCtx}.localizations requires "metadata.localization" in requiredCapabilities`);
     }
     if (typeof manifest.defaultLocale !== 'string' || !LOCALE_CODE_RE.test(manifest.defaultLocale)) {
       errors.push(`${mCtx}.defaultLocale must be a valid BCP-47 locale code`);
@@ -761,6 +768,7 @@ async function validatePluginDirectory(pluginDir, { label, isTemplate }, errors)
  * Validate registry.json, schema, template/, and plugins/*.
  * @param {{
  *   registryPath?: string,
+ *   registry?: object,
  *   schemaPath?: string,
  *   pluginsDir?: string,
  *   templateDir?: string,
@@ -792,11 +800,11 @@ export async function validateAll(options = {}) {
   }
 
   // 2. Validate registry.json
-  let registry;
+  let registry = options.registry;
   const registryById = new Map();
-  if (!existsSync(registryPath)) {
+  if (registry === undefined && !existsSync(registryPath)) {
     errors.push(`registry file not found: ${registryPath}`);
-  } else {
+  } else if (registry === undefined) {
     try {
       registry = JSON.parse(await readFile(registryPath, 'utf8'));
     } catch (error) {
@@ -898,11 +906,14 @@ export async function validateAll(options = {}) {
           const repoRes = validateHTTPSURL(entry.repository, { requirePublicHost: true });
           if (repoRes.error) errors.push(`${ctx}.repository ${repoRes.error}`);
 
-          if (![1, 2].includes(entry.minSDKVersion)) {
-            errors.push(`${ctx}.minSDKVersion must be integer 1 or 2`);
+          // Official archives released before minimum host versions have no such field.
+          if (entry.tier === 'community' || 'minHostVersion' in entry) {
+            validateHostVersion(entry.minHostVersion, ctx, errors);
           }
-          validateCapabilities(entry.capabilities, entry.minSDKVersion, `${ctx}.capabilities`, errors);
-          validateAllowedHosts(entry.allowedHosts, ctx, errors, { requirePublicHost: true });
+          validateCapabilities(entry.capabilities, `${ctx}.capabilities`, errors);
+          validateAllowedHosts(entry.allowedHosts, ctx, errors, {
+            qiniuRegions: entry.tier === 'official' && entry.id === 'app.upic.qiniu',
+          });
 
           if (entry.updateURL !== undefined && entry.updateURL !== null) {
             const updateURLRes = validateHTTPSURL(entry.updateURL, {
@@ -981,8 +992,8 @@ export async function validateAll(options = {}) {
           if (regEntry.version !== manifest.version) {
             errors.push(`plugins/${slug}: manifest.version ("${manifest.version}") does not match registry.json version ("${regEntry.version}")`);
           }
-          if (regEntry.minSDKVersion !== manifest.sdkVersion) {
-            errors.push(`plugins/${slug}: manifest.sdkVersion (${manifest.sdkVersion}) does not match registry.json minSDKVersion (${regEntry.minSDKVersion})`);
+          if (regEntry.minHostVersion !== manifest.minHostVersion) {
+            errors.push(`plugins/${slug}: manifest.minHostVersion does not match registry.json minHostVersion`);
           }
           const mCaps = [...(manifest.requiredCapabilities ?? [])].sort().join(',');
           const rCaps = [...(regEntry.capabilities ?? [])].sort().join(',');

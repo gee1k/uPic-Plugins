@@ -22,18 +22,18 @@ Official plugin registry, starter template, and community extensions for **uPic*
 
 Maintained in [`gee1k/uPic`](https://github.com/gee1k/uPic/tree/main/OfficialPlugins) and bundled with uPic. Updates are served from `https://plugins.upic.svend.cc/updates/` (index: `https://plugins.upic.svend.cc/registry.json`).
 
-| Plugin | ID | Version | Remote Delete | Update JSON |
-| --- | --- | --- | :---: | --- |
-| **S3-Compatible Storage** | `app.upic.s3` | `1.2.0` | Yes | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
-| **Alibaba Cloud OSS** | `app.upic.oss` | `1.1.1` | Yes | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
-| **Tencent Cloud COS** | `app.upic.cos` | `1.1.1` | Yes | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
-| **Qiniu Kodo** | `app.upic.qiniu` | `1.1.1` | Yes | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
-| **GitHub** | `app.upic.github` | `1.0.3` | Yes | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
-| **Imgur** | `app.upic.imgur` | `1.1.2` | No | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
-| **Lsky Pro** | `app.upic.lsky` | `1.0.3` | Yes | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
-| **S.EE** | `app.upic.see` | `1.0.3` | No | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
-| **WebDAV** | `app.upic.webdav` | `1.0.3` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
-| **Custom HTTP API** | `app.upic.custom-http` | `1.0.3` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
+| Plugin | ID | Remote Delete | Update JSON |
+| --- | --- | :---: | --- |
+| **S3-Compatible Storage** | `app.upic.s3` | Yes | [`app.upic.s3.json`](https://plugins.upic.svend.cc/updates/app.upic.s3.json) |
+| **Alibaba Cloud OSS** | `app.upic.oss` | Yes | [`app.upic.oss.json`](https://plugins.upic.svend.cc/updates/app.upic.oss.json) |
+| **Tencent Cloud COS** | `app.upic.cos` | Yes | [`app.upic.cos.json`](https://plugins.upic.svend.cc/updates/app.upic.cos.json) |
+| **Qiniu Kodo** | `app.upic.qiniu` | Yes | [`app.upic.qiniu.json`](https://plugins.upic.svend.cc/updates/app.upic.qiniu.json) |
+| **GitHub** | `app.upic.github` | Yes | [`app.upic.github.json`](https://plugins.upic.svend.cc/updates/app.upic.github.json) |
+| **Imgur** | `app.upic.imgur` | No | [`app.upic.imgur.json`](https://plugins.upic.svend.cc/updates/app.upic.imgur.json) |
+| **Lsky Pro** | `app.upic.lsky` | Yes | [`app.upic.lsky.json`](https://plugins.upic.svend.cc/updates/app.upic.lsky.json) |
+| **S.EE** | `app.upic.see` | No | [`app.upic.see.json`](https://plugins.upic.svend.cc/updates/app.upic.see.json) |
+| **WebDAV** | `app.upic.webdav` | Yes | [`app.upic.webdav.json`](https://plugins.upic.svend.cc/updates/app.upic.webdav.json) |
+| **Custom HTTP API** | `app.upic.custom-http` | No | [`app.upic.custom-http.json`](https://plugins.upic.svend.cc/updates/app.upic.custom-http.json) |
 
 ## Quick Start
 
@@ -63,15 +63,14 @@ Users install community plugins by double-clicking the `.upicplugin` file or pas
 
 ```sh
 node scripts/validate-registry.mjs
+node --test scripts/registry.test.mjs
 ```
 
-Sync official plugin metadata from `gee1k/uPic` (maintainers):
+## Official releases
 
-```sh
-node scripts/sync-official.mjs \
-  --official-dir /path/to/uPic/OfficialPlugins \
-  --packages-dir /path/to/packages
-```
+Run [Publish Plugins](https://github.com/gee1k/uPic/actions/workflows/plugin-artifacts.yml) once on the app repository’s main branch to publish changed packages, update indexes and both copies of the directory. See [registry.json](registry.json) for versions, minimum uPic versions and download links. Synchronization regenerates official entries and preserves community entries. This repository’s `validate.yml` checks main pushes, PRs and manual runs.
+
+Each new plugin release declares the same `minHostVersion` in its manifest and in the registry. uPic reads each plugin’s `updateURL` and selects the highest compatible release. See the [release runbook](https://github.com/gee1k/uPic/blob/main/docs/release/app-and-plugins.md).
 
 ## Contributing & License
 
